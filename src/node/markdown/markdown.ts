@@ -306,16 +306,19 @@ export async function createMarkdownRenderer(
       md.use(mathPlugin.default ?? mathPlugin, {
         ...(typeof options.math === 'boolean' ? {} : options.math)
       })
-      const orig = md.renderer.rules.math_block!
-      md.renderer.rules.math_block = (tokens, idx, options, env, self) => {
-        return orig(tokens, idx, options, env, self).replace(
-          /^<mjx-container /,
-          '<mjx-container tabindex="0" '
-        )
+      for (const rule of ['math_inline', 'math_block']) {
+        const render = md.renderer.rules[rule]!
+        md.renderer.rules[rule] = (tokens, idx, options, env, self) => {
+          return render(tokens, idx, options, env, self).replace(
+            /^<mjx-container /,
+            `<mjx-container v-pre${rule === 'math_block' ? ' tabindex="0"' : ''} `
+          )
+        }
       }
     } catch (error) {
       throw new Error(
-        'You need to install `markdown-it-mathjax3` to use math support.'
+        'You need to install `markdown-it-mathjax3` to use math support.',
+        { cause: error }
       )
     }
   }

@@ -8,6 +8,9 @@ const dir = dirname(fileURLToPath(import.meta.url))
 export default defineConfig({
   plugins: [vue()],
   resolve: {
+    // Git dependency store paths can contain a literal # before the commit.
+    // Keep package symlinks so vite-node does not treat it as a URL fragment.
+    preserveSymlinks: true,
     alias: [
       { find: '@siteData', replacement: resolve(dir, './shims.ts') },
       { find: 'client', replacement: resolve(dir, '../../src/client') },

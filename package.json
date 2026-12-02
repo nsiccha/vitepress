@@ -1,6 +1,6 @@
 {
   "name": "vitepress",
-  "version": "1.6.4",
+  "version": "1.6.5",
   "description": "Vite & Vue powered static site generator",
   "keywords": [
     "vite",
@@ -160,7 +160,7 @@
     "markdown-it-attrs": "^4.3.1",
     "markdown-it-container": "^4.0.0",
     "markdown-it-emoji": "^3.0.0",
-    "markdown-it-mathjax3": "^4.3.2",
+    "markdown-it-mathjax3": "git+https://github.com/nsiccha/markdown-it-mathjax3.git#47099ff64740188fd51e555a94f1f0cc78187484",
     "micromatch": "^4.0.8",
     "minimist": "^1.2.8",
     "nanoid": "^5.0.9",
@@ -191,7 +191,7 @@
     "wait-on": "^8.0.2"
   },
   "peerDependencies": {
-    "markdown-it-mathjax3": "^4",
+    "markdown-it-mathjax3": "^4 || ^5.2.1",
     "postcss": "^8"
   },
   "peerDependenciesMeta": {
