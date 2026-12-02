@@ -542,7 +542,8 @@ export async function createMarkdownRenderer(
       }
     } catch (error) {
       throw new Error(
-        'You need to install `markdown-it-mathjax3@^4` to use math support.'
+        'You need to install `markdown-it-mathjax3` to use math support.',
+        { cause: error }
       )
     }
   }

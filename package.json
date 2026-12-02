@@ -1,6 +1,6 @@
 {
   "name": "vitepress",
-  "version": "2.0.0-alpha.21+docsearch.5.2.0",
+  "version": "2.0.0-alpha.21+compat.1",
   "description": "Vite & Vue powered static site generator",
   "keywords": [
     "vite",
@@ -179,7 +179,7 @@
     "wait-on": "^9.5.1"
   },
   "peerDependencies": {
-    "markdown-it-mathjax3": "^4",
+    "markdown-it-mathjax3": "^4 || ^5.2.1",
     "postcss": "^8"
   },
   "peerDependenciesMeta": {
