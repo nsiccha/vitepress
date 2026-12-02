@@ -1,6 +1,6 @@
 {
   "name": "vitepress",
-  "version": "2.0.0-alpha.21",
+  "version": "2.0.0-alpha.21+docsearch.5.2.0",
   "description": "Vite & Vue powered static site generator",
   "keywords": [
     "vite",
@@ -93,9 +93,9 @@
     "*": "prettier --experimental-cli --ignore-unknown --write"
   },
   "dependencies": {
-    "@docsearch/css": "^5.1.2",
-    "@docsearch/js": "^5.1.2",
-    "@docsearch/sidepanel-js": "^5.1.2",
+    "@docsearch/css": "^5.2.0",
+    "@docsearch/js": "^5.2.0",
+    "@docsearch/sidepanel-js": "^5.2.0",
     "@iconify-json/simple-icons": "^1.2.99",
     "@shikijs/transformers": "^4.5.0",
     "@types/markdown-it": "^14.2.0",
