@@ -11,7 +11,7 @@
   },
   "devDependencies": {
     "@lunariajs/core": "^0.1.1",
-    "markdown-it-mathjax3": "git+https://github.com/nsiccha/markdown-it-mathjax3.git#47099ff64740188fd51e555a94f1f0cc78187484",
+    "markdown-it-mathjax3": "git+https://github.com/nsiccha/markdown-it-mathjax3.git#a8c5a0eb6f8a84b55f61ecf0aced2b2852f3909d",
     "open-cli": "^8.0.0",
     "postcss-rtlcss": "^5.6.0",
     "vitepress": "workspace:*",

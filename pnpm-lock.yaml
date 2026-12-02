@@ -207,8 +207,8 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0
       markdown-it-mathjax3:
-        specifier: git+https://github.com/nsiccha/markdown-it-mathjax3.git#47099ff64740188fd51e555a94f1f0cc78187484
-        version: git+https://github.com/nsiccha/markdown-it-mathjax3.git#47099ff64740188fd51e555a94f1f0cc78187484
+        specifier: git+https://github.com/nsiccha/markdown-it-mathjax3.git#a8c5a0eb6f8a84b55f61ecf0aced2b2852f3909d
+        version: git+https://github.com/nsiccha/markdown-it-mathjax3.git#a8c5a0eb6f8a84b55f61ecf0aced2b2852f3909d
       micromatch:
         specifier: ^4.0.8
         version: 4.0.8
@@ -312,8 +312,8 @@ importers:
         specifier: ^0.1.1
         version: 0.1.1
       markdown-it-mathjax3:
-        specifier: git+https://github.com/nsiccha/markdown-it-mathjax3.git#47099ff64740188fd51e555a94f1f0cc78187484
-        version: git+https://github.com/nsiccha/markdown-it-mathjax3.git#47099ff64740188fd51e555a94f1f0cc78187484
+        specifier: git+https://github.com/nsiccha/markdown-it-mathjax3.git#a8c5a0eb6f8a84b55f61ecf0aced2b2852f3909d
+        version: git+https://github.com/nsiccha/markdown-it-mathjax3.git#a8c5a0eb6f8a84b55f61ecf0aced2b2852f3909d
       open-cli:
         specifier: ^8.0.0
         version: 8.0.0
@@ -2135,16 +2135,16 @@ packages:
   markdown-it-emoji@3.0.0:
     resolution: {integrity: sha512-+rUD93bXHubA4arpEZO3q80so0qgoFJEKRkRbjKX8RTdca89v2kfyF+xR3i2sQTwql9tpPZPOQN5B+PunspXRg==}
 
-  markdown-it-mathjax3@git+https://github.com/nsiccha/markdown-it-mathjax3.git#47099ff64740188fd51e555a94f1f0cc78187484:
-    resolution: {commit: 47099ff64740188fd51e555a94f1f0cc78187484, repo: https://github.com/nsiccha/markdown-it-mathjax3.git, type: git}
+  markdown-it-mathjax3@git+https://github.com/nsiccha/markdown-it-mathjax3.git#a8c5a0eb6f8a84b55f61ecf0aced2b2852f3909d:
+    resolution: {commit: a8c5a0eb6f8a84b55f61ecf0aced2b2852f3909d, repo: https://github.com/nsiccha/markdown-it-mathjax3.git, type: git}
     version: 5.2.1
 
   markdown-it@14.1.0:
     resolution: {integrity: sha512-a54IwgWPaeBCAAsv13YgmALOF1elABB08FxO9i+r4VFk5Vl4pKokRPeX8u5TCgSsPi6ec1otfLjdOpVcgbpshg==}
     hasBin: true
 
-  mathxyjax3@git+https://github.com/nsiccha/mathxyjax3.git#b54048aa9b7bd0ae4e7c42b473fc5742fb335dad:
-    resolution: {commit: b54048aa9b7bd0ae4e7c42b473fc5742fb335dad, repo: https://github.com/nsiccha/mathxyjax3.git, type: git}
+  mathxyjax3@git+https://github.com/nsiccha/mathxyjax3.git#bfd777ed7c6b4a9ec69029e28c75702eab109f5b:
+    resolution: {commit: bfd777ed7c6b4a9ec69029e28c75702eab109f5b, repo: https://github.com/nsiccha/mathxyjax3.git, type: git}
     version: 0.8.4
 
   mdast-util-to-hast@13.2.0:
@@ -4756,11 +4756,11 @@ snapshots:
 
   markdown-it-emoji@3.0.0: {}
 
-  markdown-it-mathjax3@git+https://github.com/nsiccha/markdown-it-mathjax3.git#47099ff64740188fd51e555a94f1f0cc78187484:
+  markdown-it-mathjax3@git+https://github.com/nsiccha/markdown-it-mathjax3.git#a8c5a0eb6f8a84b55f61ecf0aced2b2852f3909d:
     dependencies:
       '@se-oss/deasync': 1.0.1
       juice: 12.2.7
-      mathxyjax3: git+https://github.com/nsiccha/mathxyjax3.git#b54048aa9b7bd0ae4e7c42b473fc5742fb335dad
+      mathxyjax3: git+https://github.com/nsiccha/mathxyjax3.git#bfd777ed7c6b4a9ec69029e28c75702eab109f5b
 
   markdown-it@14.1.0:
     dependencies:
@@ -4771,7 +4771,7 @@ snapshots:
       punycode.js: 2.3.1
       uc.micro: 2.1.0
 
-  mathxyjax3@git+https://github.com/nsiccha/mathxyjax3.git#b54048aa9b7bd0ae4e7c42b473fc5742fb335dad: {}
+  mathxyjax3@git+https://github.com/nsiccha/mathxyjax3.git#bfd777ed7c6b4a9ec69029e28c75702eab109f5b: {}
 
   mdast-util-to-hast@13.2.0:
     dependencies:
