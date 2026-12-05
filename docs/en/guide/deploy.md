@@ -100,7 +100,7 @@ Cache-Control: max-age=31536000,immutable
 
 Note: the `_headers` file should be placed in the [public directory](./asset-handling#the-public-directory) - in our case, `docs/public/_headers` - so that it is copied verbatim to the output directory.
 
-[Netlify custom headers documentation](https://docs.netlify.com/routing/headers/)
+[Netlify custom headers documentation](https://docs.netlify.com/manage/routing/headers/)
 
 :::
 
@@ -124,7 +124,7 @@ Note: the `_headers` file should be placed in the [public directory](./asset-han
 
 Note: the `vercel.json` file should be placed at the root of your **repository**.
 
-[Vercel documentation on headers config](https://vercel.com/docs/concepts/projects/project-configuration#headers)
+[Vercel documentation on headers config](https://vercel.com/docs/project-configuration#headers)
 
 :::
 
@@ -257,7 +257,7 @@ Don't enable options like _Auto Minify_ for HTML code. It will remove comments f
 
 ### Azure
 
-1. Follow the [official documentation](https://docs.microsoft.com/en-us/azure/static-web-apps/build-configuration).
+1. Follow the [official documentation](https://learn.microsoft.com/azure/static-web-apps/build-configuration).
 
 2. Set these values in your configuration file (and remove the ones you don't require, like `api_location`):
 
@@ -320,7 +320,7 @@ You can deploy your VitePress project with [Hostinger](https://www.hostinger.com
 
 [Lizard (lizard.build)](https://lizard.build) builds VitePress sites from source and serves the generated HTML. For the layout used in this guide, it detects `docs:build` and serves `docs/.vitepress/dist` on port `80`.
 
-Install the [Lizard CLI](https://lizard.build/docs/cli) and sign in with `lizard login`. To deploy a local source directory, run these commands from the project root containing `package.json`:
+Install the [Lizard CLI](https://lizard.build/docs/cli/) and sign in with `lizard login`. To deploy a local source directory, run these commands from the project root containing `package.json`:
 
 ```sh
 lizard init --name vitepress-docs
@@ -328,7 +328,7 @@ lizard add --service web
 lizard up --service web --port 80
 ```
 
-Leave build and start command overrides unset to use automatic detection. For GitHub deployments or other layouts, see the [Lizard VitePress guide](https://lizard.build/docs/framework-guides/vitepress).
+Leave build and start command overrides unset to use automatic detection. For GitHub deployments or other layouts, see the [Lizard VitePress guide](https://lizard.build/docs/framework-guides/vitepress/).
 
 ### Pethost
 
@@ -344,7 +344,7 @@ It finds the script that runs `vitepress build`, writes a `Dockerfile` that runs
 
 ### Stormkit
 
-You can deploy your VitePress project to [Stormkit](https://www.stormkit.io) by following these [instructions](https://stormkit.io/blog/how-to-deploy-vitepress).
+You can deploy your VitePress project to [Stormkit](https://www.stormkit.io) by following these [instructions](https://www.stormkit.io/blog/how-to-deploy-vitepress).
 
 ### Surge
 
