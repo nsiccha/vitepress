@@ -270,7 +270,7 @@ function isObject(value) {
 	return Object.prototype.toString.call(value) === "[object Object]";
 }
 function isShell(lang) {
-	return shellLangs.includes(lang);
+	return shellLangs.includes(lang.toLowerCase());
 }
 //#endregion
 export { APPEARANCE_KEY, EXTERNAL_URL_RE, RELATIVE_BASE_SENTINEL, VP_SOURCE_KEY, createTitle, escapeHtml, escapeRegExp, getLocaleForPath, inBrowser, isActive, isExternal, isObject, isRelativeBase, isShell, joinPath, mergeHead, normalize, notFoundPageData, pageChunkPath, parseIconName, relativePathToRoot, resolveSiteDataByRoute, sanitizeFileName, slash, stackView, tokenizeSearchText, treatAsHtml };

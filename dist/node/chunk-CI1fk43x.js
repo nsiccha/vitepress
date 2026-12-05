@@ -2824,7 +2824,7 @@ function isObject$1(value) {
 	return Object.prototype.toString.call(value) === "[object Object]";
 }
 function isShell(lang) {
-	return shellLangs.includes(lang);
+	return shellLangs.includes(lang.toLowerCase());
 }
 //#endregion
 //#region src/node/plugins/rewritesPlugin.ts
@@ -22258,7 +22258,7 @@ function iconsPlugin(siteConfig) {
 //#endregion
 //#region src/node/plugins/localSearchPlugin.ts
 const debug = createDebug("vitepress:local-search"), LOCAL_SEARCH_INDEX_ID = "@localSearchIndex", LOCAL_SEARCH_INDEX_REQUEST_PATH = "/@localSearchIndex", headingRegex = /<h(\d*).*?>(.*?<a.*? href="#.*?".*?>.*?<\/a>)<\/h\1>/gi, headingContentRegex = /(.*)<a.*? href="#(.*?)".*?>.*?<\/a>/i;
-async function localSearchPlugin(siteConfig) {
+async function localSearchPlugin(siteConfig, ssr = !1) {
 	if (siteConfig.site.themeConfig?.search?.provider !== "local") return {
 		name: "vitepress:local-search",
 		resolveId: {
@@ -22377,6 +22377,7 @@ async function localSearchPlugin(siteConfig) {
 			filter: { id: prefixRegex(LOCAL_SEARCH_INDEX_REQUEST_PATH) },
 			async handler(id) {
 				if (id === LOCAL_SEARCH_INDEX_REQUEST_PATH) {
+					if (ssr) return "export default {}";
 					await pending, process.env.NODE_ENV === "production" && await scanForBuild();
 					let records = [];
 					for (let [locale] of indexByLocales) records.push(`${JSON.stringify(locale)}: () => import('${LOCAL_SEARCH_INDEX_ID}${locale}${server ? `?v=${indexVersion}` : ""}')`);
@@ -22494,7 +22495,19 @@ const webfontMarkerRE = /\/(?:\*|\/) *webfont-marker-begin *(?:\*\/|\n|\r|\n\r|\
 			return enabled ? code.match(webfontMarkerRE)?.[1] : code.replace(webfontMarkerRE, "");
 		}
 	}
-}), themeRE = /(?:^|\/)\.vitepress\/theme\/index\.(m|c)?(j|t)s$/, startsWithThemeRE = /^@theme(?:\/|$)/, docsearchRE = /\bdocsearch\b/, hashRE = /\.([-\w]+)\.js$/, staticInjectMarkerRE = /\bcreateStaticVNode\((?:(".*")|('.*')), (\d+)\)/g, staticStripRE = /['"`]__VP_STATIC_START__[^]*?__VP_STATIC_END__['"`]/g, staticRestoreRE = /__VP_STATIC_(START|END)__/g, scriptClientRE = /<script\b[^>]*client\b[^>]*>([^]*?)<\/script>/, isPageChunk = (chunk) => !!(chunk.type === "chunk" && chunk.isEntry && chunk.facadeModuleId?.endsWith(".md")), cleanUrl = (url) => url.replace(/[?#].*$/s, "");
+}), stringLiteral = "\"(?:[^\"\\\\\\r\\n]|\\\\.)*\"|'(?:[^'\\\\\\r\\n]|\\\\.)*'", staticHtmlRE = new RegExp(String.raw`\bcreateStaticVNode\(((?:${stringLiteral})(?:\s*\+\s*(?:[\w$]+\s*\+\s*)*(?:${stringLiteral}))*)\s*,\s*(\d+)\s*\)`, "g"), staticStripRE = /['"`]__VP_STATIC_START__[^]*?__VP_STATIC_END__['"`]/g, staticRestoreRE = /__VP_STATIC_(START|END)__/g;
+function injectStaticMarkers(code) {
+	return code.replace(staticHtmlRE, (_, html, count) => `createStaticVNode(${html[0]}__VP_STATIC_START__${html.slice(1, -1)}__VP_STATIC_END__${html.slice(-1)}, ${count})`);
+}
+function stripStaticContent(code) {
+	return code.replace(staticStripRE, "\"\"");
+}
+function removeStaticMarkers(code) {
+	return code.replace(staticRestoreRE, "");
+}
+//#endregion
+//#region src/node/plugin.ts
+const themeRE = /(?:^|\/)\.vitepress\/theme\/index\.(m|c)?(j|t)s$/, startsWithThemeRE = /^@theme(?:\/|$)/, docsearchRE = /\bdocsearch\b/, hashRE = /\.([-\w]+)\.js$/, scriptClientRE = /<script\b[^>]*client\b[^>]*>([^]*?)<\/script>/, isPageChunk = (chunk) => !!(chunk.type === "chunk" && chunk.isEntry && chunk.facadeModuleId?.endsWith(".md")), cleanUrl = (url) => url.replace(/[?#].*$/s, "");
 async function createVitePressPlugin(siteConfig, ssr = !1, pageToHashMap, clientJSMap, pageMetaMap, restartServer) {
 	let { srcDir, configPath, configDeps, markdown, site, vue: userVuePluginOptions, vite: userViteConfig, lastUpdated, cleanUrls } = siteConfig, markdownToVue, vuePlugin = await import("@vitejs/plugin-vue").then((r) => r.default({
 		include: /\.(?:vue|md)$/,
@@ -22623,10 +22636,7 @@ async function createVitePressPlugin(siteConfig, ssr = !1, pageToHashMap, client
 				};
 			},
 			renderChunk(code, chunk) {
-				return !ssr && isPageChunk(chunk) ? (code = code.replace(staticInjectMarkerRE, (_, str1, str2, flag) => {
-					let str = str1 || str2, quote = str[0];
-					return `createStaticVNode(${quote}__VP_STATIC_START__${str.slice(1, -1)}__VP_STATIC_END__${quote}, ${flag})`;
-				}), code) : null;
+				return !ssr && isPageChunk(chunk) ? injectStaticMarkers(code) : null;
 			},
 			generateBundle: {
 				order: ssr ? null : "post",
@@ -22644,8 +22654,8 @@ async function createVitePressPlugin(siteConfig, ssr = !1, pageToHashMap, client
 								type: "asset",
 								name: name + "-lean",
 								fileName: chunk.fileName.replace(/\.js$/, ".lean.js"),
-								source: chunk.code.replace(staticStripRE, "\"\"")
-							}), chunk.code = chunk.code.replace(staticRestoreRE, "");
+								source: stripStaticContent(chunk.code)
+							}), chunk.code = removeStaticMarkers(chunk.code);
 						}
 					}
 				}
@@ -22690,7 +22700,7 @@ async function createVitePressPlugin(siteConfig, ssr = !1, pageToHashMap, client
 		...userViteConfig?.plugins || [],
 		...siteConfig.assetsBase ? [assetsBasePlugin(siteConfig)] : [],
 		iconsPlugin(siteConfig),
-		await localSearchPlugin(siteConfig),
+		await localSearchPlugin(siteConfig, ssr),
 		staticDataPlugin,
 		await dynamicRoutesPlugin(siteConfig)
 	];

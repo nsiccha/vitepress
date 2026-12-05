@@ -1,4 +1,4 @@
-import { M as __commonJSMin, N as __toESM, T as resolveConfig, d as logVersion, f as clearCache, g as disposeMdItInstance, j as require_picocolors, l as build$1, n as createServer$1, o as init, r as serve } from "./chunk-DZIaJNRm.js";
+import { M as __commonJSMin, N as __toESM, T as resolveConfig, d as logVersion, f as clearCache, g as disposeMdItInstance, j as require_picocolors, l as build$1, n as createServer$1, o as init, r as serve } from "./chunk-CI1fk43x.js";
 import { createLogger } from "vite";
 //#endregion
 //#region src/node/shortcuts.ts
