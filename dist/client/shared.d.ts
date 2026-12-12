@@ -1,5 +1,4 @@
 import { AdditionalConfig, AdditionalConfigDict, AdditionalConfigLoader, Awaitable, CodeCopyButtonOptions, ContainerOptions, DefaultTheme, HeadConfig, HeadConfig as HeadConfig$1, Header, LocaleConfig, LocaleSpecificConfig, MarkdownEnv, MarkdownLocaleOptions, PageData, PageData as PageData$1, PageDataPayload, Route, SSGContext, SiteData, SiteData as SiteData$1, VitePressData } from "../../types/shared.js";
-//#region src/client/shared.d.ts
 export declare const EXTERNAL_URL_RE: RegExp;
 export declare const APPEARANCE_KEY = "vitepress-theme-appearance";
 /**
@@ -84,5 +83,4 @@ export declare namespace stackView {
 type ObjectType = Record<PropertyKey, any>;
 export declare function isObject(value: unknown): value is ObjectType;
 export declare function isShell(lang: string): boolean;
-//#endregion
 export type { AdditionalConfig, AdditionalConfigDict, AdditionalConfigLoader, Awaitable, CodeCopyButtonOptions, ContainerOptions, DefaultTheme, HeadConfig, Header, LocaleConfig, LocaleSpecificConfig, MarkdownEnv, MarkdownLocaleOptions, PageData, PageDataPayload, Route, SSGContext, SiteData, VitePressData };

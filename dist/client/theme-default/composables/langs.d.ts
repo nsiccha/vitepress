@@ -1,6 +1,5 @@
-import { Route, VitePressData } from "../../shared.js";
 import { DefaultTheme } from "vitepress/theme";
-//#region src/client/theme-default/composables/langs.d.ts
+import { Route, VitePressData } from "../../shared.js";
 export declare function useLangs({ linkToCorrespondingPage }?: {
   /**
    * Link each entry of the translations menu to the current page's
@@ -41,4 +40,3 @@ export declare function resolveLocaleLink(data: VitePressData<DefaultTheme.Confi
   /** Link to the current page's equivalent instead of the locale home. */
   linkToCorrespondingPage: boolean;
 }): string;
-//#endregion

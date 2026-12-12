@@ -1,6 +1,5 @@
-import { ComputedRef, InjectionKey } from "vue";
 import { DefaultTheme } from "vitepress/theme";
-//#region src/client/theme-default/composables/layout.d.ts
+import { ComputedRef, InjectionKey } from "vue";
 export declare function useLayout(): DefaultTheme.Layout;
 interface RegisterWatchersOptions {
   closeSidebar: () => void;
@@ -10,5 +9,4 @@ export interface LayoutInfo {
   heroImageSlotExists: ComputedRef<boolean>;
 }
 export declare const layoutInfoInjectionKey: InjectionKey<LayoutInfo>;
-//#endregion
 export {};

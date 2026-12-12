@@ -1,16 +1,16 @@
+import RawTheme from "@theme/index";
+import { createApp as createApp$1, createSSRApp, defineComponent, h, watchEffect } from "vue";
 import { ClientOnly } from "./components/ClientOnly.js";
 import { inBrowser } from "../shared.js";
-import { dataSymbol, initData, siteDataRef, useData } from "./data.js";
-import { pathToFile } from "./utils.js";
 import { Content } from "./components/Content.js";
-import { RouterSymbol, createRouter, scrollTo } from "./router.js";
 import { useCodeGroups } from "./composables/codeGroups.js";
 import { useCopyCode } from "./composables/copyCode.js";
 import { useUpdateHead } from "./composables/head.js";
 import { usePrefetch } from "./composables/preFetch.js";
-import { createApp as createApp$1, createSSRApp, defineComponent, h, watchEffect } from "vue";
-import RawTheme from "@theme/index";
-//#region src/client/app/index.ts
+import { dataSymbol, initData, siteDataRef, useData } from "./data.js";
+import { RouterSymbol, createRouter, scrollTo } from "./router.js";
+import { pathToFile } from "./utils.js";
+// src/client/app/index.ts
 function resolveThemeExtends(theme) {
 	if (theme.extends) {
 		const base = resolveThemeExtends(theme.extends);
@@ -112,5 +112,4 @@ if (inBrowser) createApp().then(({ app, router, data }) => {
 		if (import.meta.env.DEV && location.hash) setTimeout(() => scrollTo(location.hash), 100);
 	});
 });
-//#endregion
 export { createApp };

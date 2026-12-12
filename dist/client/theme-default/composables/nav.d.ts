@@ -1,6 +1,5 @@
-import { InjectionKey, MaybeRefOrGetter } from "vue";
 import { DefaultTheme } from "vitepress/theme";
-//#region src/client/theme-default/composables/nav.d.ts
+import { InjectionKey, MaybeRefOrGetter } from "vue";
 declare function openScreen(): void;
 declare function closeScreen(): void;
 declare function toggleScreen(): void;
@@ -22,5 +21,4 @@ export interface NavExposedMethods {
 }
 export declare const navInjectionKey: InjectionKey<NavExposedMethods>;
 export declare const navScreenInjectionKey: InjectionKey<boolean>;
-//#endregion
 export {};

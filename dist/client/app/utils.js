@@ -1,8 +1,8 @@
+import { tryOnUnmounted } from "@vueuse/core";
+import { h, isVNode, onMounted, shallowRef } from "vue";
 import { EXTERNAL_URL_RE, RELATIVE_BASE_SENTINEL, escapeHtml, inBrowser, isRelativeBase, joinPath, pageChunkPath, sanitizeFileName } from "../shared.js";
 import { siteDataRef } from "./data.js";
-import { h, isVNode, onMounted, shallowRef } from "vue";
-import { tryOnUnmounted } from "@vueuse/core";
-//#region src/client/app/utils.ts
+// src/client/app/utils.ts
 let resolvedBase;
 /**
 * Runtime base path used by the app.
@@ -82,5 +82,4 @@ function defineClientComponent(loader, args, cb) {
 		};
 	} };
 }
-//#endregion
 export { escapeHtml as _escapeHtml, contentUpdatedCallbacks, defineClientComponent, inBrowser, joinPath, onContentUpdated, pathToFile, runtimeBase, withBase };

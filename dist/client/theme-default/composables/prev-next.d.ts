@@ -1,4 +1,3 @@
-//#region src/client/theme-default/composables/prev-next.d.ts
 export declare function usePrevNext(): import("vue").ComputedRef<{
   prev?: {
     text?: string;
@@ -13,4 +12,3 @@ export declare function usePrevNext(): import("vue").ComputedRef<{
     rel?: string;
   };
 }>;
-//#endregion

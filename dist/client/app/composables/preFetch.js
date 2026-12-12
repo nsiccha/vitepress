@@ -1,9 +1,9 @@
-import { EXTERNAL_URL_RE, inBrowser } from "../../shared.js";
-import { pathToFile } from "../utils.js";
-import { getRoutableLinkUrl, useRoute } from "../router.js";
-import { computed, onMounted, onUnmounted, watch } from "vue";
 import { useNetwork } from "@vueuse/core";
-//#region src/client/app/composables/preFetch.ts
+import { computed, onMounted, onUnmounted, watch } from "vue";
+import { EXTERNAL_URL_RE, inBrowser } from "../../shared.js";
+import { getRoutableLinkUrl, useRoute } from "../router.js";
+import { pathToFile } from "../utils.js";
+// src/client/app/composables/preFetch.ts
 const hasFetched = /* @__PURE__ */ new Set();
 const createLink = () => document.createElement("link");
 const viaDOM = (url, onError) => {
@@ -63,5 +63,4 @@ function usePrefetch() {
 		observer?.disconnect();
 	});
 }
-//#endregion
 export { usePrefetch };

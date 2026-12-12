@@ -1,4 +1,3 @@
-import { useLayout } from "./composables/layout.js";
 import { Theme } from "vitepress";
 import VPBadge from "./components/VPBadge.vue";
 import VPButton from "./components/VPButton.vue";
@@ -19,7 +18,6 @@ import VPTeamMembers from "./components/VPTeamMembers.vue";
 import VPTeamPage from "./components/VPTeamPage.vue";
 import VPTeamPageSection from "./components/VPTeamPageSection.vue";
 import VPTeamPageTitle from "./components/VPTeamPageTitle.vue";
-//#region src/client/theme-default/without-fonts.d.ts
+import { useLayout } from "./composables/layout.js";
 declare const theme: Theme;
-//#endregion
 export { VPBadge, VPButton, VPDocAsideSponsors, VPFeatures, VPHomeContent, VPHomeFeatures, VPHomeHero, VPHomeSponsors, VPIcon, VPImage, VPLink, VPNavBarSearch, VPSocialLink, VPSocialLinks, VPSponsors, VPTeamMembers, VPTeamPage, VPTeamPageSection, VPTeamPageTitle, theme as default, useLayout };

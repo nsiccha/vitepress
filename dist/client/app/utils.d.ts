@@ -1,6 +1,5 @@
-import { Awaitable, escapeHtml, inBrowser, joinPath } from "../shared.js";
 import { AsyncComponentLoader, SetupContext } from "vue";
-//#region src/client/app/utils.d.ts
+import { Awaitable, escapeHtml, inBrowser, joinPath } from "../shared.js";
 /**
  * Runtime base path used by the app.
  *
@@ -31,5 +30,4 @@ export declare function defineClientComponent(loader: AsyncComponentLoader, args
     [key: string]: any;
   }> | null;
 };
-//#endregion
 export { escapeHtml as _escapeHtml, inBrowser, joinPath };

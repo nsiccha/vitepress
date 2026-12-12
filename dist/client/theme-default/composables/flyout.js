@@ -1,6 +1,6 @@
-import { onUnmounted, readonly, ref, watch } from "vue";
 import { inBrowser } from "vitepress";
-//#region src/client/theme-default/composables/flyout.ts
+import { onUnmounted, readonly, ref, watch } from "vue";
+// src/client/theme-default/composables/flyout.ts
 const focusedElement = ref();
 let active = false;
 let listeners = 0;
@@ -38,5 +38,4 @@ function deactivateFocusTracking() {
 function handleFocusIn() {
 	focusedElement.value = document.activeElement;
 }
-//#endregion
 export { focusedElement, useFlyout };

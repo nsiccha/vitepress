@@ -1,6 +1,6 @@
-import { computed, onScopeDispose, shallowRef } from "vue";
 import { inBrowser } from "vitepress";
-//#region src/client/theme-default/composables/scroll-lock.ts
+import { computed, onScopeDispose, shallowRef } from "vue";
+// src/client/theme-default/composables/scroll-lock.ts
 const isIOS = inBrowser && (/iP(?:ad|hone|od)/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const scrollKeys = /* @__PURE__ */ new Set([
 	" ",
@@ -91,5 +91,4 @@ function useBodyScrollLock() {
 		set: (value) => value ? lock() : unlock()
 	});
 }
-//#endregion
 export { useBodyScrollLock };

@@ -1,4 +1,3 @@
-import { useLayout } from "./composables/layout.js";
 import "./styles/vars.css";
 import "./styles/base.css";
 import "./styles/icons.css";
@@ -28,12 +27,12 @@ import VPTeamMembers from "./components/VPTeamMembers.vue";
 import VPTeamPage from "./components/VPTeamPage.vue";
 import VPTeamPageSection from "./components/VPTeamPageSection.vue";
 import VPTeamPageTitle from "./components/VPTeamPageTitle.vue";
-//#region src/client/theme-default/without-fonts.ts
+import { useLayout } from "./composables/layout.js";
+// src/client/theme-default/without-fonts.ts
 const theme = {
 	Layout,
 	enhanceApp: ({ app }) => {
 		app.component("Badge", VPBadge$1);
 	}
 };
-//#endregion
 export { VPBadge, VPButton, VPDocAsideSponsors, VPFeatures, VPHomeContent, VPHomeFeatures, VPHomeHero, VPHomeSponsors, VPIcon, VPImage, VPLink, VPNavBarSearch, VPSocialLink, VPSocialLinks, VPSponsors, VPTeamMembers, VPTeamPage, VPTeamPageSection, VPTeamPageTitle, theme as default, useLayout };

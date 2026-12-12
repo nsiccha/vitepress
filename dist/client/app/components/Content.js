@@ -1,7 +1,7 @@
-import { contentUpdatedCallbacks } from "../utils.js";
-import { defineComponent, h, watch } from "vue";
 import { useData, useRoute } from "vitepress";
-//#region src/client/app/components/Content.ts
+import { defineComponent, h, watch } from "vue";
+import { contentUpdatedCallbacks } from "../utils.js";
+// src/client/app/components/Content.ts
 const runCbs = () => contentUpdatedCallbacks.forEach((fn) => fn());
 const Content = defineComponent({
 	name: "VitePressContent",
@@ -23,5 +23,4 @@ const Content = defineComponent({
 		}) : "404 Page Not Found"]);
 	}
 });
-//#endregion
 export { Content };

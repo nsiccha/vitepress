@@ -1,5 +1,4 @@
 import { DefaultTheme } from "vitepress/theme";
-//#region src/client/theme-default/support/sidebar.d.ts
 export interface SidebarLink {
   text: string;
   link: string;
@@ -24,5 +23,4 @@ export declare function getFlatSideBarLinks(sidebar: SidebarItem[]): SidebarLink
  * Check if the given sidebar item contains any active link.
  */
 export declare function hasActiveLink(path: string, hash: string, items: SidebarItem | SidebarItem[], skipHashCheck?: boolean): boolean;
-//#endregion
 export {};

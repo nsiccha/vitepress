@@ -1,8 +1,8 @@
-import { APPEARANCE_KEY, createTitle, resolveSiteDataByRoute } from "../shared.js";
-import { computed, inject, readonly, ref, shallowRef } from "vue";
-import { useDark, usePreferredDark } from "@vueuse/core";
 import siteData from "@siteData";
-//#region src/client/app/data.ts
+import { useDark, usePreferredDark } from "@vueuse/core";
+import { computed, inject, readonly, ref, shallowRef } from "vue";
+import { APPEARANCE_KEY, createTitle, resolveSiteDataByRoute } from "../shared.js";
+// src/client/app/data.ts
 const dataSymbol = Symbol();
 const siteDataRef = shallowRef(readonly(siteData));
 function initData(route) {
@@ -32,5 +32,4 @@ function useData() {
 	if (!data) throw new Error("vitepress data not properly injected in app");
 	return data;
 }
-//#endregion
 export { dataSymbol, initData, siteDataRef, useData };

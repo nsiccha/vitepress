@@ -1,16 +1,18 @@
 type __VLS_Props = {
     isScreenOpen: boolean;
 };
-declare var __VLS_8: {}, __VLS_11: {}, __VLS_13: {}, __VLS_45: {};
-type __VLS_Slots = {} & {
-    'nav-bar-title-before'?: (props: typeof __VLS_8) => any;
-} & {
-    'nav-bar-title-after'?: (props: typeof __VLS_11) => any;
-} & {
-    'nav-bar-content-before'?: (props: typeof __VLS_13) => any;
-} & {
-    'nav-bar-content-after'?: (props: typeof __VLS_45) => any;
+declare const __VLS_template: () => {
+    __VLS_Slots: {
+        'nav-bar-title-before'?: (props: {}) => any;
+    } & {
+        'nav-bar-title-after'?: (props: {}) => any;
+    } & {
+        'nav-bar-content-before'?: (props: {}) => any;
+    } & {
+        'nav-bar-content-after'?: (props: {}) => any;
+    };
 };
+type __VLS_Slots = ReturnType<typeof __VLS_template>['__VLS_Slots'];
 declare const __VLS_base: import("vue").DefineComponent<__VLS_Props, {}, {}, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {} & {
     "toggle-screen": () => any;
 }, string, import("vue").PublicProps, Readonly<__VLS_Props> & Readonly<{

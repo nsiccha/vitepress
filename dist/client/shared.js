@@ -1,4 +1,4 @@
-//#region src/client/shared.ts
+// src/client/shared.ts
 const EXTERNAL_URL_RE = /^(?:[a-z]+:|\/\/)/i;
 const APPEARANCE_KEY = "vitepress-theme-appearance";
 const iconNameRE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -272,5 +272,4 @@ function isObject(value) {
 function isShell(lang) {
 	return shellLangs.includes(lang.toLowerCase());
 }
-//#endregion
 export { APPEARANCE_KEY, EXTERNAL_URL_RE, RELATIVE_BASE_SENTINEL, VP_SOURCE_KEY, createTitle, escapeHtml, escapeRegExp, getLocaleForPath, inBrowser, isActive, isExternal, isObject, isRelativeBase, isShell, joinPath, mergeHead, normalize, notFoundPageData, pageChunkPath, parseIconName, relativePathToRoot, resolveSiteDataByRoute, sanitizeFileName, slash, stackView, tokenizeSearchText, treatAsHtml };

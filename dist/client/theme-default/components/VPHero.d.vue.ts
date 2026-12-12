@@ -13,20 +13,22 @@ type __VLS_Props = {
     image?: DefaultTheme.ThemeableImage;
     actions?: HeroAction[];
 };
-declare var __VLS_1: {}, __VLS_3: {}, __VLS_5: {}, __VLS_7: {}, __VLS_15: {}, __VLS_17: {};
-type __VLS_Slots = {} & {
-    'home-hero-info-before'?: (props: typeof __VLS_1) => any;
-} & {
-    'home-hero-info'?: (props: typeof __VLS_3) => any;
-} & {
-    'home-hero-info-after'?: (props: typeof __VLS_5) => any;
-} & {
-    'home-hero-actions-before-actions'?: (props: typeof __VLS_7) => any;
-} & {
-    'home-hero-actions-after'?: (props: typeof __VLS_15) => any;
-} & {
-    'home-hero-image'?: (props: typeof __VLS_17) => any;
+declare const __VLS_template: () => {
+    __VLS_Slots: {
+        'home-hero-info-before'?: (props: {}) => any;
+    } & {
+        'home-hero-info'?: (props: {}) => any;
+    } & {
+        'home-hero-info-after'?: (props: {}) => any;
+    } & {
+        'home-hero-actions-before-actions'?: (props: {}) => any;
+    } & {
+        'home-hero-actions-after'?: (props: {}) => any;
+    } & {
+        'home-hero-image'?: (props: {}) => any;
+    };
 };
+type __VLS_Slots = ReturnType<typeof __VLS_template>['__VLS_Slots'];
 declare const __VLS_base: import("vue").DefineComponent<__VLS_Props, {}, {}, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<__VLS_Props> & Readonly<{}>, {}, {}, {}, {}, string, import("vue").ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;
 declare const _default: typeof __VLS_export;

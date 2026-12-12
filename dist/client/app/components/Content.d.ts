@@ -1,4 +1,3 @@
-//#region src/client/app/components/Content.d.ts
 export declare const Content: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
   as: {
     type: (ObjectConstructor | StringConstructor)[];
@@ -14,4 +13,3 @@ export declare const Content: import("vue").DefineComponent<import("vue").Extrac
 }>> & Readonly<{}>, {
   as: string | Record<string, any>;
 }, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;
-//#endregion

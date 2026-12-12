@@ -1,7 +1,7 @@
+import { withBase } from "vitepress";
 import { isExternal, isRelativeBase, treatAsHtml } from "../../shared.js";
 import { useData as useData$1 } from "../composables/data.js";
-import { withBase } from "vitepress";
-//#region src/client/theme-default/support/utils.ts
+// src/client/theme-default/support/utils.ts
 function throttleAndDebounce(fn, delay) {
 	let timeoutId;
 	let called = false;
@@ -38,5 +38,4 @@ function uniqBy(array, keyFn) {
 		return seen.has(k) ? false : seen.add(k);
 	});
 }
-//#endregion
 export { ensureStartingSlash, isLinkExternal, normalizeLink, throttleAndDebounce, uniqBy };

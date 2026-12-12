@@ -1,6 +1,6 @@
 import { isActive, isExternal } from "../../shared.js";
 import { ensureStartingSlash } from "./utils.js";
-//#region src/client/theme-default/support/sidebar.ts
+// src/client/theme-default/support/sidebar.ts
 /**
 * Get the `Sidebar` from sidebar option. This method will ensure to get correct
 * sidebar config from `MultiSideBarConfig` with various path combinations such
@@ -74,5 +74,4 @@ function addBase(items, _base) {
 		return item;
 	});
 }
-//#endregion
 export { getFlatSideBarLinks, getSidebar, getSidebarGroups, hasActiveLink };

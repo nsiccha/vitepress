@@ -1,7 +1,7 @@
+import { computed, onMounted, toValue, useSSRContext, watchPostEffect } from "vue";
 import { parseIconName } from "../../shared.js";
 import { withBase } from "../utils.js";
-import { computed, onMounted, toValue, useSSRContext, watchPostEffect } from "vue";
-//#region src/client/app/composables/icon.ts
+// src/client/app/composables/icon.ts
 /**
 * Resolves an icon name (`collection:name`, e.g. `simple-icons:github`) to
 * its `vpi-<collection>-<name>` class. During SSR the name is registered so
@@ -52,5 +52,4 @@ function useIcon(icon, el) {
 	}
 	return iconClass;
 }
-//#endregion
 export { useIcon };

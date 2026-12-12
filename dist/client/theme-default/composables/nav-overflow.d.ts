@@ -1,5 +1,4 @@
 import { MaybeRefOrGetter } from "vue";
-//#region src/client/theme-default/composables/nav-overflow.d.ts
 /**
  * Priority+ overflow for the navbar (#1271, #2842).
  *
@@ -51,4 +50,3 @@ export declare function provideNavOverflow(options: {
   /** stringified nav config — collapse state resets when it changes */
   itemsKey: MaybeRefOrGetter<string>;
 }): NavOverflow;
-//#endregion

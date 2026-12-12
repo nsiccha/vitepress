@@ -1,5 +1,5 @@
 import { defineComponent, onMounted, ref } from "vue";
-//#region src/client/app/components/ClientOnly.ts
+// src/client/app/components/ClientOnly.ts
 const ClientOnly = defineComponent({ setup(_, { slots }) {
 	const show = ref(false);
 	onMounted(() => {
@@ -7,5 +7,4 @@ const ClientOnly = defineComponent({ setup(_, { slots }) {
 	});
 	return () => show.value && slots.default ? slots.default() : null;
 } });
-//#endregion
 export { ClientOnly };

@@ -1,5 +1,5 @@
 import { inBrowser, onContentUpdated } from "vitepress";
-//#region src/client/app/composables/codeGroups.ts
+// src/client/app/composables/codeGroups.ts
 function useCodeGroups() {
 	if (import.meta.env.DEV) onContentUpdated(() => {
 		document.querySelectorAll(".vp-code-group > .blocks").forEach((el) => {
@@ -33,5 +33,4 @@ function activate(el) {
 	el.classList.add("active");
 	window.dispatchEvent(new CustomEvent("vitepress:codeGroupTabActivate", { detail: el }));
 }
-//#endregion
 export { useCodeGroups };

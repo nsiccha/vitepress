@@ -1,6 +1,6 @@
-import { isShell } from "../../shared.js";
 import { inBrowser } from "vitepress";
-//#region src/client/app/composables/copyCode.ts
+import { isShell } from "../../shared.js";
+// src/client/app/composables/copyCode.ts
 const ignoredNodes = [".vp-copy-ignore", ".diff.remove"].join(", ");
 function useCopyCode() {
 	if (inBrowser) {
@@ -58,5 +58,4 @@ async function copyToClipboard(text) {
 		if (previouslyFocusedElement) previouslyFocusedElement.focus();
 	}
 }
-//#endregion
 export { useCopyCode };

@@ -1,6 +1,5 @@
-import { Awaitable, PageData, Route } from "../shared.js";
 import { Component, InjectionKey } from "vue";
-//#region src/client/app/router.d.ts
+import { Awaitable, PageData, Route } from "../shared.js";
 export interface Router {
   /**
    * Current route.
@@ -46,5 +45,4 @@ export declare function scrollTo(hash: string, scrollPosition?: number): void;
  * other origins, non-html files).
  */
 export declare function getRoutableLinkUrl(link: HTMLAnchorElement | SVGAElement): URL | null;
-//#endregion
 export {};

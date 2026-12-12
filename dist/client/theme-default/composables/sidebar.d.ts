@@ -1,6 +1,5 @@
-import { ComputedRef } from "vue";
 import { DefaultTheme } from "vitepress/theme";
-//#region src/client/theme-default/composables/sidebar.d.ts
+import { ComputedRef } from "vue";
 /**
  * a11y: cache the element that opened the Sidebar (the menu button) then
  * focus that button again when Menu is closed with Escape key.
@@ -22,4 +21,3 @@ export declare function useSidebarItemControl(item: ComputedRef<DefaultTheme.Sid
   hasChildren: ComputedRef<boolean>;
   toggle: () => void;
 };
-//#endregion

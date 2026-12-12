@@ -1,7 +1,6 @@
-import { DefaultTheme } from "vitepress/theme";
 import { SidepanelProps } from "@docsearch/sidepanel-js";
+import { DefaultTheme } from "vitepress/theme";
 import { DocSearchAskAi } from "../../../../types/docsearch.js";
-//#region src/client/theme-default/support/docsearch.d.ts
 export type FacetFilter = string | string[] | FacetFilter[];
 export type ValidatedCredentials = {
   valid: boolean;
@@ -51,5 +50,4 @@ export declare function buildSidePanelProps(askAi: DocSearchAskAi, options: Defa
  * merging in locale-specific overrides and language facet filters.
  */
 export declare function resolveOptionsForLanguage(options: DefaultTheme.AlgoliaSearchOptions, localeIndex: string, lang: string): DefaultTheme.AlgoliaSearchOptions;
-//#endregion
 export {};

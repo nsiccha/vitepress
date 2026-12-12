@@ -1,7 +1,7 @@
-import { inject, onScopeDispose, provide, reactive, toValue, watch } from "vue";
-import { inBrowser } from "vitepress";
 import { useMediaQuery } from "@vueuse/core";
-//#region src/client/theme-default/composables/nav-overflow.ts
+import { inBrowser } from "vitepress";
+import { inject, onScopeDispose, provide, reactive, toValue, watch } from "vue";
+// src/client/theme-default/composables/nav-overflow.ts
 /**
 * Priority+ overflow for the navbar (#1271, #2842).
 *
@@ -21,7 +21,7 @@ const navClusterUnits = [
 	"socialLinks"
 ];
 const allVisible = {
-	visibleItemCount: Infinity,
+	visibleItemCount: 1e400,
 	translations: true,
 	appearance: true,
 	socialLinks: true
@@ -93,7 +93,7 @@ function provideNavOverflow(options) {
 	}
 	const controller = {
 		state,
-		hasCollapsed: () => state.visibleItemCount !== Infinity || !state.translations || !state.appearance || !state.socialLinks,
+		hasCollapsed: () => state.visibleItemCount !== 1e400 || !state.translations || !state.appearance || !state.socialLinks,
 		setContainerEl(el) {
 			containerEl = el;
 			observe(el);
@@ -175,5 +175,4 @@ function provideNavOverflow(options) {
 	});
 	return controller;
 }
-//#endregion
 export { computeNavFit, navClusterUnits, provideNavOverflow, useNavOverflow };

@@ -1,7 +1,6 @@
-import { M as __commonJSMin, N as __toESM, T as resolveConfig, d as logVersion, f as clearCache, g as disposeMdItInstance, j as require_picocolors, l as build$1, n as createServer$1, o as init, r as serve } from "./chunk-CI1fk43x.js";
+import { M as __commonJSMin, N as __toESM, T as resolveConfig, d as logVersion, f as clearCache, g as disposeMdItInstance, j as require_picocolors, l as build$1, n as createServer$1, o as init, r as serve } from "./chunk-Ck7TFazo.js";
 import { createLogger } from "vite";
-//#endregion
-//#region src/node/shortcuts.ts
+// src/node/shortcuts.ts
 var import_minimist = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function hasKey(obj, keys) {
 		var o = obj;
@@ -95,7 +94,7 @@ var import_minimist = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((e
 					setArg(letters[j], !flags.strings[letters[j]] || "", arg);
 				}
 				key = arg.slice(-1)[0], !broken && key !== "-" && (args[i + 1] && !/^(-|--)[^-]/.test(args[i + 1]) && !flags.bools[key] && (!aliases[key] || !aliasIsBoolean(key)) ? (setArg(key, args[i + 1], arg), i += 1) : args[i + 1] && /^(true|false)$/.test(args[i + 1]) ? (setArg(key, args[i + 1] === "true", arg), i += 1) : setArg(key, !flags.strings[key] || "", arg));
-			} else if ((!flags.unknownFn || flags.unknownFn(arg) !== !1) && argv._.push(flags.strings._ || !isNumber(arg) ? arg : Number(arg)), opts.stopEarly) {
+			} else if (flags.unknownFn && flags.unknownFn(arg) === !1 || argv._.push(flags.strings._ || !isNumber(arg) ? arg : Number(arg)), opts.stopEarly) {
 				argv._.push.apply(argv._, args.slice(i + 1));
 				break;
 			}
@@ -170,8 +169,7 @@ function bindShortcuts(server, restartServer) {
 		process.stdin.off("data", onInput).pause(), process.stdin.setRawMode(!1);
 	});
 }
-//#endregion
-//#region src/node/cli.ts
+// src/node/cli.ts
 const argv = (0, import_minimist.default)(process.argv.slice(2));
 Object.keys(argv).forEach((key) => {
 	argv[key] === "true" ? argv[key] = !0 : argv[key] === "false" && (argv[key] = !1);
@@ -210,5 +208,4 @@ function logError(message, err) {
 		err && "stack" in err && err.stack
 	].filter(Boolean).join("\n"));
 }
-//#endregion
 export {};

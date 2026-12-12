@@ -1,25 +1,23 @@
-import { BuildOptions, ConfigEnv, Logger, Plugin, ServerOptions, UserConfig as UserConfig$1, loadEnv } from "vite";
-import { URL as URL$1 } from "node:url";
-import { Transform, TransformOptions } from "node:stream";
-import { BuiltinLanguage, BuiltinTheme, CodeToHastOptions, Highlighter, LanguageInput, ShikiTransformer, ThemeRegistrationAny } from "shiki";
-import MarkdownIt, { Options, PluginSimple, PluginWithOptions, PluginWithParams, PresetName } from "markdown-it";
+import { BuildOptions, ConfigEnv, Logger as Logger$1, Plugin, ServerOptions, UserConfig as UserConfig$1, loadEnv } from "vite";
+import MarkdownIt, { Options as Options$4, PluginSimple as PluginSimple$1, PluginWithOptions as PluginWithOptions$1, PluginWithParams as PluginWithParams$1, PresetName } from "markdown-it";
 import { DefaultTheme } from "../../types/default-theme.js";
 import { PageSplitSection } from "../../types/local-search.js";
-import { AdditionalConfig, AdditionalConfigDict, AdditionalConfigLoader, Awaitable, CodeCopyButtonOptions, ContainerOptions, HeadConfig, HeadConfig as HeadConfig$1, Header, LocaleConfig, LocaleSpecificConfig, MarkdownEnv, MarkdownLocaleOptions, MarkdownLocaleOptions as MarkdownLocaleOptions$1, PageData, SSGContext, SiteData, SiteData as SiteData$1, SiteData as SiteData$2 } from "../../types/shared.js";
-import { Options as Options$1 } from "@vitejs/plugin-vue";
+import { AdditionalConfig, AdditionalConfigDict as AdditionalConfigDict$1, AdditionalConfigLoader as AdditionalConfigLoader$1, Awaitable, CodeCopyButtonOptions, ContainerOptions, HeadConfig, HeadConfig as HeadConfig$1, Header, LocaleConfig, LocaleSpecificConfig, MarkdownEnv, MarkdownLocaleOptions, MarkdownLocaleOptions as MarkdownLocaleOptions$1, PageData, SSGContext, SiteData, SiteData as SiteData$1, SiteData as SiteData$2 } from "../../types/shared.js";
+import { Options as Options$5 } from "@vitejs/plugin-vue";
 import { UseDarkOptions } from "@vueuse/core";
+import { TransformOptions } from "node:stream";
 import "markdown-it/lib/parser_block.mjs";
 import "markdown-it/lib/parser_inline.mjs";
 import StateCore from "markdown-it/lib/rules_core/state_core.mjs";
 import Token from "markdown-it/lib/token.mjs";
+import { BuiltinLanguage, BuiltinTheme, CodeToHastOptions, Highlighter, LanguageInput, ShikiTransformer, ThemeRegistrationAny } from "shiki";
 import { Plugin as Plugin$1 } from "postcss";
 import { IncomingMessage, ServerResponse } from "http";
 import { ListenOptions, Server } from "net";
-//#region node_modules/.pnpm/markdown-it-async@2.2.0/node_modules/markdown-it-async/dist/index.d.mts
-type PluginSimple$1 = ((md: MarkdownItAsync) => void);
-type PluginWithOptions$1<T = any> = ((md: MarkdownItAsync, options?: T) => void);
-type PluginWithParams$1 = ((md: MarkdownItAsync, ...params: any[]) => void);
-interface MarkdownItAsyncOptions extends Omit<Options, 'highlight'> {
+type PluginSimple = ((md: MarkdownItAsync) => void);
+type PluginWithOptions<T = any> = ((md: MarkdownItAsync, options?: T) => void);
+type PluginWithParams = ((md: MarkdownItAsync, ...params: any[]) => void);
+interface MarkdownItAsyncOptions extends Omit<Options$4, 'highlight'> {
   /**
    * Highlighter function for fenced code blocks.
    * Highlighter `function (str, lang, attrs)` should return escaped HTML. It can
@@ -43,24 +41,20 @@ declare class MarkdownItAsync extends MarkdownIt {
   private disableWarn;
   constructor(presetName: PresetName, options?: MarkdownItAsyncOptions);
   constructor(options?: MarkdownItAsyncOptions);
-  use(plugin: PluginSimple$1): this;
   use(plugin: PluginSimple): this;
-  use<T = any>(plugin: PluginWithOptions$1<T>, options?: T): this;
+  use(plugin: PluginSimple$1): this;
   use<T = any>(plugin: PluginWithOptions<T>, options?: T): this;
-  use(plugin: PluginWithParams$1, ...params: any[]): this;
+  use<T = any>(plugin: PluginWithOptions$1<T>, options?: T): this;
   use(plugin: PluginWithParams, ...params: any[]): this;
+  use(plugin: PluginWithParams$1, ...params: any[]): this;
   render(src: string, env?: any): string;
   renderAsync(src: string, env?: any): Promise<string>;
 }
-//#endregion
-//#region src/node/shared.d.ts
 /**
  * Resolves the site data for a route, layering the matched locale and
  * additional configs over the root config.
  */
-export declare function resolveSiteDataByRoute(siteData: SiteData$1, relativePath: string, filePath?: string): SiteData$1;
-//#endregion
-//#region src/node/defaultTheme.d.ts
+export declare function resolveSiteDataByRoute(siteData: SiteData$2, relativePath: string, filePath?: string): SiteData$2;
 declare module '../../types/default-theme.js' {
   namespace DefaultTheme {
     interface LocalSearchOptions {
@@ -85,8 +79,6 @@ declare module '../../types/default-theme.js' {
     }
   }
 }
-//#endregion
-//#region node_modules/.pnpm/sitemap@9.0.1/node_modules/sitemap/dist/esm/lib/types.d.ts
 /**
  * How frequently the page is likely to change. This value provides general
  * information to search engines and may not correlate exactly to how often they crawl the page. Please note that the
@@ -193,7 +185,8 @@ declare enum ErrorLevel {
    */
   SILENT = "silent",
   /**
-   * If an invalid value is encountered, a console.warn will be called with details
+   * If an invalid value is encountered, the stream's `logger` is called with
+   * details (console.warn by default)
    */
   WARN = "warn",
   /**
@@ -202,8 +195,11 @@ declare enum ErrorLevel {
   THROW = "throw"
 }
 type ErrorHandler$1 = (error: Error, level: ErrorLevel) => void;
-//#endregion
-//#region node_modules/.pnpm/sitemap@9.0.1/node_modules/sitemap/dist/esm/lib/sitemap-stream.d.ts
+/**
+ * Receives every message the library would otherwise print to the console.
+ * Pass one as the `logger` option of any stream, or pass `false` to silence it.
+ */
+type Logger = (level: 'warn' | 'error' | 'info' | 'log', ...message: Parameters<Console['log']>) => void;
 interface NSArgs {
   news: boolean;
   video: boolean;
@@ -218,16 +214,17 @@ interface SitemapStreamOptions extends TransformOptions {
   xmlns?: NSArgs;
   xslUrl?: string;
   errorHandler?: ErrorHandler$1;
+  /**
+   * Receives validation warnings. Defaults to the console; pass `false` to
+   * silence. Ignored for validation when `errorHandler` is given.
+   */
+  logger?: Logger | false;
 }
-//#endregion
-//#region src/node/plugin.d.ts
 declare module 'vite' {
   interface UserConfig {
     vitepress?: SiteConfig;
   }
 }
-//#endregion
-//#region src/node/build/generateSitemap.d.ts
 interface SitemapItem {
   lastmod?: string | number | Date;
   changefreq?: `${EnumChangefreq}`;
@@ -245,8 +242,6 @@ interface SitemapItem {
   lastmodISO?: string;
   lastmodrealtime?: boolean;
 }
-//#endregion
-//#region node_modules/.pnpm/@mdit-vue+plugin-component@3.0.2/node_modules/@mdit-vue/plugin-component/dist/index.d.ts
 //#region src/types.d.ts
 /**
  * Options of @mdit-vue/plugin-component
@@ -265,8 +260,6 @@ interface ComponentPluginOptions {
    */
   inlineTags?: string[];
 }
-//#endregion
-//#region node_modules/.pnpm/gray-matter@4.0.3/node_modules/gray-matter/gray-matter.d.ts
 /**
  * Takes a string or object with `content` property, extracts
  * and parses front-matter from the string, then returns an object
@@ -365,8 +358,6 @@ declare namespace matter {
     raw: string;
   };
 }
-//#endregion
-//#region node_modules/.pnpm/@mdit-vue+plugin-frontmatter@3.0.2/node_modules/@mdit-vue/plugin-frontmatter/dist/index.d.ts
 //#region src/types.d.ts
 type GrayMatterOptions = matter.GrayMatterOption<string, GrayMatterOptions>;
 /**
@@ -405,8 +396,6 @@ declare module '@mdit-vue/types' {
     frontmatter?: Record<string, unknown>;
   }
 }
-//#endregion
-//#region node_modules/.pnpm/@mdit-vue+types@3.0.2/node_modules/@mdit-vue/types/dist/index.d.ts
 interface MarkdownItHeader {
   /**
    * The level of the header
@@ -435,8 +424,6 @@ interface MarkdownItHeader {
    */
   children: MarkdownItHeader[];
 }
-//#endregion
-//#region node_modules/.pnpm/@mdit-vue+plugin-headers@3.0.2/node_modules/@mdit-vue/plugin-headers/dist/index.d.ts
 //#region src/types.d.ts
 /**
  * Options of @mdit-vue/plugin-headers
@@ -479,8 +466,6 @@ declare module '@mdit-vue/types' {
     headers?: MarkdownItHeader[];
   }
 }
-//#endregion
-//#region node_modules/.pnpm/@mdit-vue+plugin-sfc@3.0.2/node_modules/@mdit-vue/plugin-sfc/dist/index.d.ts
 //#endregion
 //#region src/types.d.ts
 /**
@@ -556,8 +541,6 @@ declare module '@mdit-vue/types' {
     sfcBlocks?: MarkdownSfcBlocks;
   }
 }
-//#endregion
-//#region node_modules/.pnpm/@mdit-vue+plugin-toc@3.0.2/node_modules/@mdit-vue/plugin-toc/dist/index.d.ts
 //#region src/types.d.ts
 /**
  * Options of @mdit-vue/plugin-toc
@@ -640,8 +623,6 @@ interface TocPluginOptions {
    */
   linkClass?: string;
 }
-//#endregion
-//#region node_modules/.pnpm/@mdit+plugin-anchor@1.1.3_markdown-it@14.3.2/node_modules/@mdit/plugin-anchor/dist/index.d.ts
 /**
  * Permalink generator function
  *
@@ -736,8 +717,6 @@ interface AnchorOptions {
  * 应用默认值后的锚点选项，即永久链接生成器接收到的选项
  */
 type ResolvedAnchorOptions = AnchorOptions & Required<Pick<AnchorOptions, "getTokensText" | "level" | "slugify" | "tabIndex" | "uniqueSlugStartIndex">>;
-//#endregion
-//#region node_modules/.pnpm/@mdit+plugin-attrs@1.1.1_markdown-it@14.3.2/node_modules/@mdit/plugin-attrs/dist/index.d.ts
 //#region src/helper/types.d.ts
 interface AllowedAttrEntry {
   /**
@@ -823,8 +802,6 @@ interface MarkdownItAttrsOptions extends Partial<DelimiterConfig> {
    */
   fenceAttrsOnPre?: boolean;
 }
-//#endregion
-//#region node_modules/.pnpm/@mdit+plugin-emoji@1.1.1_markdown-it@14.3.2/node_modules/@mdit/plugin-emoji/dist/index.d.ts
 //#region src/options.d.ts
 interface EmojiPluginOptions$1 {
   /**
@@ -859,9 +836,7 @@ interface EmojiPluginOptions$1 {
 }
 //#endregion
 //#region src/full.d.ts
-declare const fullEmoji: PluginWithOptions<EmojiPluginOptions$1>;
-//#endregion
-//#region node_modules/.pnpm/@mdit+plugin-tasklist@1.0.2_markdown-it@14.3.2/node_modules/@mdit/plugin-tasklist/dist/index.d.ts
+declare const fullEmoji: PluginWithOptions$1<EmojiPluginOptions$1>;
 //#region src/options.d.ts
 interface MarkdownItTaskListOptions {
   /**
@@ -913,18 +888,14 @@ interface MarkdownItTaskListOptions {
    */
   checkboxClass?: string;
 }
-//#endregion
-//#region src/node/markdown/plugins/image.d.ts
-interface Options$5 {
+interface Options$3 {
   /**
    * Support native lazy loading for the `<img>` tag.
    * @default false
    */
   lazyLoad?: boolean;
 }
-//#endregion
-//#region src/node/markdown/plugins/include.d.ts
-interface Options$4 {
+interface Options$2 {
   /**
    * Log a warning and expand to nothing when the included file, region,
    * heading or range is missing, instead of throwing.
@@ -939,9 +910,7 @@ interface Options$4 {
    */
   rebaseRelativeUrls?: boolean;
 }
-//#endregion
-//#region src/node/markdown/plugins/snippet.d.ts
-interface Options$3 {
+interface Options$1 {
   /**
    * Log a warning and render nothing when the snippet file or region is
    * missing, instead of throwing.
@@ -957,8 +926,6 @@ interface Options$3 {
    */
   stripRegionMarkers?: boolean | 'all';
 }
-//#endregion
-//#region src/node/markdown/markdown.d.ts
 type EmojiPluginOptions = NonNullable<Parameters<typeof fullEmoji>[1]>;
 export type ThemeOptions = ThemeRegistrationAny | BuiltinTheme | {
   light: ThemeRegistrationAny | BuiltinTheme;
@@ -1089,13 +1056,13 @@ export interface MarkdownOptions extends MarkdownItAsyncOptions {
    * `false` to disable.
    * @see https://vitepress.dev/guide/markdown#import-code-snippets
    */
-  snippet?: Options$3 | boolean;
+  snippet?: Options$1 | boolean;
   /**
    * Options for including markdown files with `<!-- @include: path -->`.
    * Set to `false` to disable.
    * @see https://vitepress.dev/guide/markdown#markdown-file-inclusion
    */
-  include?: Options$4 | boolean;
+  include?: Options$2 | boolean;
   /**
    * Options for `@mdit/plugin-attrs`. Set to `false` to disable. The `fence`
    * rule is off by default so that curly attributes never consume code block
@@ -1183,7 +1150,7 @@ export interface MarkdownOptions extends MarkdownItAsyncOptions {
    * to disable.
    * @see https://vitepress.dev/guide/markdown#image-lazy-loading
    */
-  image?: Options$5 | boolean;
+  image?: Options$3 | boolean;
   /**
    * Options for `@mdit-vue/plugin-component`. Set to `false` to disable.
    * @see https://github.com/mdit-vue/mdit-vue/tree/main/packages/plugin-component
@@ -1223,9 +1190,7 @@ export declare function disposeMdItInstance(): void;
 /**
  * @experimental
  */
-export declare function createMarkdownRenderer(srcDir: string, options?: MarkdownOptions, base?: string, logger?: Pick<Logger, 'warn'>, publicDir?: string): Promise<MarkdownRenderer>;
-//#endregion
-//#region src/node/utils/glob.d.ts
+export declare function createMarkdownRenderer(srcDir: string, options?: MarkdownOptions, base?: string, logger?: Pick<Logger$1, 'warn'>, publicDir?: string): Promise<MarkdownRenderer>;
 interface GlobOptions {
   absolute?: boolean;
   cwd?: string;
@@ -1233,8 +1198,6 @@ interface GlobOptions {
   dot?: boolean;
   debug?: boolean;
 }
-//#endregion
-//#region src/node/plugins/dynamicRoutesPlugin.d.ts
 interface UserRouteConfig {
   params: Record<string, string>;
   content?: string;
@@ -1271,8 +1234,6 @@ interface RouteModule {
 export declare function defineRoutes(loader: RouteModule): RouteModule;
 type Optional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;
 export declare function resolvePages(siteConfig: Optional<SiteConfig, 'pages' | 'dynamicRoutes' | 'rewrites'>, rebuildCache?: boolean): Promise<void>;
-//#endregion
-//#region src/node/siteConfig.d.ts
 /**
  * A config object, or a function returning one. Both can be async.
  */
@@ -1292,7 +1253,7 @@ export interface TransformContext<ThemeConfig = any> {
   /**
    * The resolved site data.
    */
-  siteData: SiteData$2;
+  siteData: SiteData$1;
   /**
    * Data of the page being rendered.
    */
@@ -1468,7 +1429,7 @@ export interface UserConfig<ThemeConfig = any> extends LocaleSpecificConfig<Them
   /**
    * Options passed to `@vitejs/plugin-vue`.
    */
-  vue?: Options$1;
+  vue?: Options$5;
   /**
    * Vite config to merge with the default one. `configFile` can point
    * to an additional vite config file to load, or be `false` to load
@@ -1568,7 +1529,7 @@ export interface UserConfig<ThemeConfig = any> extends LocaleSpecificConfig<Them
    * Set to `{}` to opt-out.
    * @experimental
    */
-  additionalConfig?: AdditionalConfigDict<ThemeConfig> | AdditionalConfigLoader<ThemeConfig>;
+  additionalConfig?: AdditionalConfigDict$1<ThemeConfig> | AdditionalConfigLoader$1<ThemeConfig>;
 }
 /**
  * The resolved config, as exposed to build hooks and plugins.
@@ -1591,7 +1552,7 @@ export interface SiteConfig<ThemeConfig = any> extends Pick<UserConfig<ThemeConf
   /**
    * The resolved site data.
    */
-  site: SiteData$2<ThemeConfig>;
+  site: SiteData$1<ThemeConfig>;
   /**
    * Absolute path of the loaded config file, if any.
    */
@@ -1648,7 +1609,7 @@ export interface SiteConfig<ThemeConfig = any> extends Pick<UserConfig<ThemeConf
   /**
    * The logger used by vite.
    */
-  logger: Logger;
+  logger: Logger$1;
   /**
    * The raw user config this config was resolved from.
    */
@@ -1658,8 +1619,6 @@ export interface SiteConfig<ThemeConfig = any> extends Pick<UserConfig<ThemeConf
    */
   buildConcurrency: number;
 }
-//#endregion
-//#region src/node/config.d.ts
 export declare function normalizeSiteBase(base?: string): string;
 export declare function normalizeAssetsBase(assetsBase: string): string;
 export type UserConfigFn<ThemeConfig> = (env: ConfigEnv) => Awaitable<UserConfig<ThemeConfig>>;
@@ -1684,17 +1643,13 @@ export declare function resolveConfig(root?: string, command?: 'serve' | 'build'
 export declare function isAdditionalConfigFile(path: string): boolean;
 export declare function resolveUserConfig(root: string, command: 'serve' | 'build', mode: string): Promise<[UserConfig, configPath: string | undefined, configDeps: string[]]>;
 export declare function mergeConfig<A extends object, B extends object>(a: A, b: B, isRoot?: boolean): A & B;
-export declare function resolveSiteData(root: string, userConfig?: UserConfig, command?: 'serve' | 'build', mode?: string): Promise<SiteData$2>;
-//#endregion
-//#region src/node/build/build.d.ts
+export declare function resolveSiteData(root: string, userConfig?: UserConfig, command?: 'serve' | 'build', mode?: string): Promise<SiteData$1>;
 export declare function build(root?: string, buildOptions?: BuildOptions & {
   base?: string;
   assetsBase?: string;
   mpa?: string;
   onAfterConfigResolve?: (siteConfig: SiteConfig) => Awaitable<void>;
 }): Promise<void>;
-//#endregion
-//#region src/node/contentLoader.d.ts
 export interface ContentOptions<T = ContentData[]> {
   /**
    * Include src?
@@ -1758,8 +1713,6 @@ watch: string | string[], options?: ContentOptions<T>): {
   };
   load(files?: string[]): Promise<T>;
 };
-//#endregion
-//#region src/node/init/init.d.ts
 export declare const ScaffoldThemeType: {
   readonly Default: "default theme";
   readonly DefaultCustom: "default theme + customization";
@@ -1779,8 +1732,6 @@ export interface ScaffoldOptions {
 }
 export declare function init(root?: string): Promise<void>;
 export declare function scaffold({ root: root_, srcDir: srcDir_, title, description, theme, useTs, injectNpmScripts, addNpmScriptsPrefix, npmScriptsPrefix }: ScaffoldOptions): Promise<string>;
-//#endregion
-//#region src/node/plugins/staticDataPlugin.d.ts
 interface LoaderModule<T = any> {
   watch?: string[] | string;
   load: (watchedFiles: string[]) => Awaitable<T>;
@@ -1792,16 +1743,12 @@ interface LoaderModule<T = any> {
  * Helper for defining loaders with type inference
  */
 export declare function defineLoader<T>(loader: LoaderModule<T>): LoaderModule<T>;
-//#endregion
-//#region src/node/postcss/isolateStyles.d.ts
-type Options$2 = {
+type Options = {
   includeFiles?: RegExp[];
   ignoreFiles?: RegExp[];
   prefix?: string;
 };
-export declare function postcssIsolateStyles({ includeFiles, ignoreFiles, prefix }?: Options$2): Plugin$1;
-//#endregion
-//#region node_modules/.pnpm/@polka+url@1.0.0-next.29/node_modules/@polka/url/index.d.ts
+export declare function postcssIsolateStyles({ includeFiles, ignoreFiles, prefix }?: Options): Plugin$1;
 interface ParsedURL {
   pathname: string;
   search: string;
@@ -1809,8 +1756,6 @@ interface ParsedURL {
   hash: string | undefined;
   raw: string;
 }
-//#endregion
-//#region node_modules/.pnpm/trouter@4.0.0/node_modules/trouter/index.d.ts
 // Thank you: @fwilkerson, @stahlstift
 // ---
 /** @type {import('http').METHODS} */
@@ -1834,8 +1779,6 @@ declare class Trouter<T = Function> {
   post(pattern: Pattern, ...handlers: T[]): this;
   put(pattern: Pattern, ...handlers: T[]): this;
 }
-//#endregion
-//#region node_modules/.pnpm/polka@1.0.0-next.28/node_modules/polka/index.d.mts
 type Promisable<T> = Promise<T> | T;
 type ListenCallback = () => Promisable<void>;
 interface IError extends Error {
@@ -1878,8 +1821,6 @@ interface Polka<T extends Request = Request> extends Trouter<Middleware<T>> {
   listen(handle: any, backlog?: number, callback?: ListenCallback): this;
   listen(handle: any, callback?: ListenCallback): this;
 }
-//#endregion
-//#region src/node/serve/serve.d.ts
 export interface ServeOptions {
   base?: string;
   assetsBase?: string;
@@ -1887,15 +1828,10 @@ export interface ServeOptions {
   port?: number;
 }
 export declare function serve(options?: ServeOptions): Promise<Polka<Request>>;
-//#endregion
-//#region src/node/server.d.ts
 export declare function createServer(root?: string, // for backwards compatibility
   serverOptions?: ServerOptions & {
     base?: string;
   }, restartServer?: () => Promise<void>, config?: SiteConfig): Promise<import("vite").ViteDevServer>;
-//#endregion
-//#region src/node/utils/getGitTimestamp.d.ts
 export declare function cacheAllGitTimestamps(root: string, pathspec?: string[]): Promise<void>;
 export declare function getGitTimestamp(file: string): Promise<number>;
-//#endregion
 export { type ConfigEnv, type DefaultTheme, type HeadConfig, type Header, type LoaderModule, type MarkdownLocaleOptions, type Plugin, type ResolvedRouteConfig, type RouteModule, type SiteData, loadEnv };

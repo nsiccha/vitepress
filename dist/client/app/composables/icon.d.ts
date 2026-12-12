@@ -1,5 +1,4 @@
 import { ComputedRef, MaybeRefOrGetter } from "vue";
-//#region src/client/app/composables/icon.d.ts
 /**
  * Resolves an icon name (`collection:name`, e.g. `simple-icons:github`) to
  * its `vpi-<collection>-<name>` class. During SSR the name is registered so
@@ -9,4 +8,3 @@ import { ComputedRef, MaybeRefOrGetter } from "vue";
 export declare function useIcon(icon: MaybeRefOrGetter<string | {
   svg: string;
 } | undefined>, el?: MaybeRefOrGetter<HTMLElement | null>): ComputedRef<string | undefined>;
-//#endregion

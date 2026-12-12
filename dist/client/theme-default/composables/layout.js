@@ -1,11 +1,11 @@
-import { useData as useData$1 } from "./data.js";
+import { useMediaQuery } from "@vueuse/core";
+import { onContentUpdated, useRoute } from "vitepress";
+import { computed, shallowReadonly, shallowRef, watch } from "vue";
 import { getSidebar, getSidebarGroups } from "../support/sidebar.js";
+import { useData as useData$1 } from "./data.js";
 import { getHeaders } from "./outline.js";
 import { useCloseSidebarOnEscape } from "./sidebar.js";
-import { computed, shallowReadonly, shallowRef, watch } from "vue";
-import { onContentUpdated, useRoute } from "vitepress";
-import { useMediaQuery } from "@vueuse/core";
-//#region src/client/theme-default/composables/layout.ts
+// src/client/theme-default/composables/layout.ts
 const headers = shallowRef([]);
 const sidebar = shallowRef([]);
 const isDesktop = useMediaQuery("(min-width: 60rem)");
@@ -64,5 +64,4 @@ function registerWatchers({ closeSidebar }) {
 	useCloseSidebarOnEscape(closeSidebar);
 }
 const layoutInfoInjectionKey = Symbol("layout-info");
-//#endregion
 export { layoutInfoInjectionKey, registerWatchers, useLayout };

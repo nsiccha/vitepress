@@ -1,8 +1,8 @@
+import { useRoute } from "vitepress";
+import { computed, nextTick, onMounted, onUnmounted, ref, watch, watchEffect } from "vue";
 import { isActive } from "../../shared.js";
 import { hasActiveLink } from "../support/sidebar.js";
-import { computed, nextTick, onMounted, onUnmounted, ref, watch, watchEffect } from "vue";
-import { useRoute } from "vitepress";
-//#region src/client/theme-default/composables/sidebar.ts
+// src/client/theme-default/composables/sidebar.ts
 const isOpen = ref(false);
 /**
 * a11y: cache the element that opened the Sidebar (the menu button) then
@@ -95,5 +95,4 @@ function useSidebarItemControl(item) {
 		toggle
 	};
 }
-//#endregion
 export { useCloseSidebarOnEscape, useSidebarControl, useSidebarItemControl };

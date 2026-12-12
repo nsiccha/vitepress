@@ -1,8 +1,8 @@
-import { useRoute } from "../../app/router.js";
-import { useData } from "./data.js";
-import { ensureStartingSlash } from "../support/utils.js";
 import { computed } from "vue";
-//#region src/client/theme-default/composables/langs.ts
+import { useRoute } from "../../app/router.js";
+import { ensureStartingSlash } from "../support/utils.js";
+import { useData } from "./data.js";
+// src/client/theme-default/composables/langs.ts
 function useLangs({ linkToCorrespondingPage = false } = {}) {
 	const data = useData();
 	const route = useRoute();
@@ -46,5 +46,4 @@ function resolveLocaleLink(data, route, { targetLocale, targetLocaleLink, curren
 function normalizeLink(localeLink, appendPagePath, pagePath, addHtmlExt) {
 	return appendPagePath ? localeLink.replace(/\/$/, "") + ensureStartingSlash(pagePath.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, addHtmlExt ? ".html" : "")) : localeLink;
 }
-//#endregion
 export { resolveLocaleLink, useLangs };

@@ -1,8 +1,8 @@
+import { inject, markRaw, nextTick, reactive, readonly } from "vue";
 import { inBrowser, notFoundPageData, treatAsHtml } from "../shared.js";
 import { siteDataRef } from "./data.js";
 import { runtimeBase, withBase } from "./utils.js";
-import { inject, markRaw, nextTick, reactive, readonly } from "vue";
-//#region src/client/app/router.ts
+// src/client/app/router.ts
 const RouterSymbol = Symbol();
 const fakeHost = "http://a.com";
 const getDefaultRoute = () => ({
@@ -207,5 +207,4 @@ async function changeRoute(href, { initialLoad = false, replace = false, hasText
 	}
 	return true;
 }
-//#endregion
 export { RouterSymbol, createRouter, getRoutableLinkUrl, scrollTo, useRoute, useRouter };

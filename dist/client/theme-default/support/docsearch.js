@@ -1,5 +1,5 @@
 import { isObject } from "../../shared.js";
-//#region src/client/theme-default/support/docsearch.ts
+// src/client/theme-default/support/docsearch.ts
 /**
 * Resolves the effective mode based on config and available features.
 *
@@ -179,5 +179,4 @@ function deepMerge(target, source) {
 	delete result.locales;
 	return result;
 }
-//#endregion
 export { buildAskAiConfig, buildSidePanelProps, hasAskAi, hasKeywordSearch, mergeLangFacetFilters, mergeLangFilters, resolveMode, resolveOptionsForLanguage, validateCredentials };

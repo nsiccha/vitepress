@@ -1,5 +1,5 @@
 import { useData } from "../composables/data.js";
-//#region src/client/theme-default/support/translation.ts
+// src/client/theme-default/support/translation.ts
 /**
 * @param themeObject Can be an object with `translations` and `locales` properties
 */
@@ -31,5 +31,4 @@ function createSearchTranslate(defaultTranslations) {
 	}
 	return translate;
 }
-//#endregion
 export { createSearchTranslate };

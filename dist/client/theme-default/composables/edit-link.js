@@ -1,6 +1,6 @@
-import { useData } from "./data.js";
 import { computed } from "vue";
-//#region src/client/theme-default/composables/edit-link.ts
+import { useData } from "./data.js";
+// src/client/theme-default/composables/edit-link.ts
 function useEditLink() {
 	const { theme, page } = useData();
 	return computed(() => {
@@ -14,5 +14,4 @@ function useEditLink() {
 		};
 	});
 }
-//#endregion
 export { useEditLink };

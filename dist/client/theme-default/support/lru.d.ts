@@ -1,4 +1,3 @@
-//#region src/client/theme-default/support/lru.d.ts
 export declare class LRUCache<K, V> {
   private max;
   private cache;
@@ -8,4 +7,3 @@ export declare class LRUCache<K, V> {
   first(): K | undefined;
   clear(): void;
 }
-//#endregion

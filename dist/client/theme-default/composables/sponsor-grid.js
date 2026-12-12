@@ -1,6 +1,6 @@
-import { throttleAndDebounce } from "../support/utils.js";
 import { onMounted, onUnmounted } from "vue";
-//#region src/client/theme-default/composables/sponsor-grid.ts
+import { throttleAndDebounce } from "../support/utils.js";
+// src/client/theme-default/composables/sponsor-grid.ts
 /**
 * Defines grid configuration for each sponsor size in tuple.
 *
@@ -83,5 +83,4 @@ function addSlots(el, count) {
 function removeSlots(el, count) {
 	for (let i = 0; i < count; i++) el.removeChild(el.lastElementChild);
 }
-//#endregion
 export { useSponsorsGrid };

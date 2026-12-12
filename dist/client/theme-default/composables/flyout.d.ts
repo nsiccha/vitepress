@@ -1,5 +1,4 @@
 import { TemplateRef } from "vue";
-//#region src/client/theme-default/composables/flyout.d.ts
 interface UseFlyoutOptions {
   el: TemplateRef<HTMLElement>;
   onFocus?(): void;
@@ -7,5 +6,4 @@ interface UseFlyoutOptions {
 }
 export declare const focusedElement: import("vue").Ref<HTMLElement | undefined, HTMLElement | undefined>;
 export declare function useFlyout(options: UseFlyoutOptions): Readonly<import("vue").Ref<boolean, boolean>>;
-//#endregion
 export {};

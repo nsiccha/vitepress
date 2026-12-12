@@ -1,6 +1,6 @@
-import { createTitle, mergeHead } from "../../shared.js";
 import { watchEffect } from "vue";
-//#region src/client/app/composables/head.ts
+import { createTitle, mergeHead } from "../../shared.js";
+// src/client/app/composables/head.ts
 function useUpdateHead(route, siteDataByRouteRef) {
 	let isFirstUpdate = true;
 	let managedHeadElements = [];
@@ -59,5 +59,4 @@ function isMetaDescription(headConfig) {
 function filterOutHeadDescription(head) {
 	return head.filter((h) => !isMetaDescription(h));
 }
-//#endregion
 export { useUpdateHead };

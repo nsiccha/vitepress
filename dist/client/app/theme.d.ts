@@ -1,7 +1,6 @@
+import { App, Component, Ref } from "vue";
 import { Awaitable, SiteData } from "../shared.js";
 import { Router } from "./router.js";
-import { App, Component, Ref } from "vue";
-//#region src/client/app/theme.d.ts
 export interface EnhanceAppContext {
   app: App;
   router: Router;
@@ -21,4 +20,3 @@ export interface Theme {
    */
   NotFound?: Component;
 }
-//#endregion

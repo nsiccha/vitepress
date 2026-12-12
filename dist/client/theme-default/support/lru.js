@@ -1,4 +1,4 @@
-//#region src/client/theme-default/support/lru.ts
+// src/client/theme-default/support/lru.ts
 var LRUCache = class {
 	max;
 	cache;
@@ -26,5 +26,4 @@ var LRUCache = class {
 		this.cache.clear();
 	}
 };
-//#endregion
 export { LRUCache };

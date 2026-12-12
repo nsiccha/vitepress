@@ -1,9 +1,9 @@
+import { useMediaQuery, whenever } from "@vueuse/core";
+import { inBrowser, useRoute } from "vitepress";
+import { computed, ref, shallowRef, toValue, watch } from "vue";
 import { isActive } from "../../shared.js";
 import { useData as useData$1 } from "./data.js";
-import { computed, ref, shallowRef, toValue, watch } from "vue";
-import { inBrowser, useRoute } from "vitepress";
-import { useMediaQuery, whenever } from "@vueuse/core";
-//#region src/client/theme-default/composables/nav.ts
+// src/client/theme-default/composables/nav.ts
 const isScreenOpen = ref(false);
 const screenTriggerEl = shallowRef(null);
 function openScreen() {
@@ -55,5 +55,4 @@ function useNavItemLink(item) {
 }
 const navInjectionKey = Symbol("nav");
 const navScreenInjectionKey = Symbol("nav-screen");
-//#endregion
 export { navInjectionKey, navScreenInjectionKey, useAppearanceSwitch, useNav, useNavItemLink };

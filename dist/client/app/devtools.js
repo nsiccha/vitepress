@@ -1,5 +1,5 @@
 import { setupDevToolsPlugin } from "@vue/devtools-api";
-//#region src/client/app/devtools.ts
+// src/client/app/devtools.ts
 const COMPONENT_STATE_TYPE = "VitePress";
 const setupDevtools = (app, router, data) => {
 	setupDevToolsPlugin({
@@ -26,5 +26,4 @@ const setupDevtools = (app, router, data) => {
 		});
 	});
 };
-//#endregion
 export { setupDevtools };

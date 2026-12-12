@@ -1,9 +1,9 @@
-import { isActive, normalize } from "../../shared.js";
-import { useData } from "./data.js";
-import { uniqBy } from "../support/utils.js";
-import { getFlatSideBarLinks, getSidebar } from "../support/sidebar.js";
 import { computed } from "vue";
-//#region src/client/theme-default/composables/prev-next.ts
+import { isActive, normalize } from "../../shared.js";
+import { getFlatSideBarLinks, getSidebar } from "../support/sidebar.js";
+import { uniqBy } from "../support/utils.js";
+import { useData } from "./data.js";
+// src/client/theme-default/composables/prev-next.ts
 function usePrevNext() {
 	const { theme, page, frontmatter } = useData();
 	return computed(() => {
@@ -31,5 +31,4 @@ function usePrevNext() {
 		};
 	});
 }
-//#endregion
 export { usePrevNext };

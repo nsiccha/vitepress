@@ -1,7 +1,7 @@
-import { throttleAndDebounce } from "../support/utils.js";
-import { onMounted, onUnmounted, onUpdated } from "vue";
 import { useMediaQuery } from "@vueuse/core";
-//#region src/client/theme-default/composables/outline.ts
+import { onMounted, onUnmounted, onUpdated } from "vue";
+import { throttleAndDebounce } from "../support/utils.js";
+// src/client/theme-default/composables/outline.ts
 const ignoreRE = /\b(?:VPBadge|header-anchor|footnote-ref|ignore-header)\b/;
 const resolvedHeaders = [];
 function resolveTitle(theme) {
@@ -152,5 +152,4 @@ function buildTree(data, min, max) {
 	});
 	return result;
 }
-//#endregion
 export { getHeaders, resolveHeaders, resolveTitle, useActiveAnchor };
