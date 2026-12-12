@@ -3,14 +3,14 @@
   "line": {
     "repo": "nsiccha/vitepress",
     "ref": "dogfood",
-    "sha": "05cbdb79c430bfe263c1c66881da078b00198719"
+    "sha": "92c69d93b031ba1846753037f5e35d292dd0d868"
   },
   "upstream": {
     "repo": "vuejs/vitepress",
     "ref": "main",
-    "sha": "31a7a19ba1d2e66f95d15bf8626f266209665d44"
+    "sha": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f"
   },
-  "prepared_at": "2026-12-05T14:28:33Z",
+  "prepared_at": "2026-12-12T19:44:11Z",
   "problems": [
     {
       "id": "docsearch5",
@@ -43,11 +43,30 @@
             ]
           }
         ],
-        "why_together": "The first commit merges pull request #5402 at its head 4535fcfc (open and unchanged on 5 December 2026) into 2.0.0-alpha.21; the second raises the DocSearch packages the pull request pins to 5.2. Our only change beyond the pull request is the second commit."
+        "why_together": "The first commit merges pull request #5402 at 4535fcfc. The second raises the three DocSearch packages to 5.2. The merge of main at 9ef5c7c7 keeps those ranges and regenerates the lockfile with pnpm 12.26.0."
       },
       "depends_on": [],
       "requires": [],
       "validation": [
+        {
+          "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
+          "tests": [
+            "Frozen lockfile install and tsdown build",
+            "TypeScript, vue-tsc, web types, publint and attw (ESM profile)",
+            "vitest run -r __tests__/unit"
+          ],
+          "result": "passed",
+          "detail": "The regenerated lockfile installed unchanged. All 34 test files passed with 537 checks and two skips. The build and package checks passed. No live Algolia queries were made. Node 26.14.0, npm 11.21.3 and pnpm 12.26.0 on Linux. Tested dogfood commit 92c69d93b031ba1846753037f5e35d292dd0d868."
+        },
+        {
+          "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
+          "tests": [
+            "DocumenterVitepress.jl test/runtests.jl with the candidate Git dependency"
+          ],
+          "result": "passed",
+          "detail": "DocumenterVitepress.jl 43715185 passed 218 checks in 18 test sets with NodeJS.jl 0d6d1069. Only the VitePress commit in the temporary template changed. The package still pins 53a9ed7a. Tested dogfood commit 92c69d93b031ba1846753037f5e35d292dd0d868.",
+          "julia": "1.10.12"
+        },
         {
           "base": "31a7a19ba1d2e66f95d15bf8626f266209665d44",
           "tests": [
@@ -84,7 +103,11 @@
           "relation": "related"
         }
       ],
-      "draft": null,
+      "draft": {
+        "title": "`markdown.math` reports any plugin error as \"You need to install `markdown-it-mathjax3@^4`\"",
+        "body": "### Describe the bug\n\nWith `markdown.math` set, any error thrown while VitePress imports or sets up the math plugin is replaced by\n\n```\nYou need to install `markdown-it-mathjax3@^4` to use math support.\n```\n\nThis also happens when the plugin is installed in a supported version and the real problem is something else. The `catch` in `createMarkdownRenderer` ([`src/node/markdown/markdown.ts`, lines 525–548](https://github.com/vuejs/vitepress/blob/9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f/src/node/markdown/markdown.ts#L525-L548)) discards the error it caught, and its `try` covers the plugin's setup call as well as the `import()`. A configuration mistake, a failing dependency of the plugin and a bug in the plugin therefore all tell the user to install a package they already have.\n\nThe same reproduction fails the same way on 1.6.4, whose message lacks the `@^4`.\n\n### Reproduction\n\n```sh\nmkdir repro && cd repro && npm init -y\nnpm install -D vitepress@2.0.0-alpha.21 markdown-it-mathjax3@4.3.2\nmkdir -p docs/.vitepress\nprintf '# Math\\n\\nInline $x^2$.\\n' > docs/index.md\n```\n\n`docs/.vitepress/config.mjs`:\n\n```js\nexport default {\n  markdown: {\n    math: { tex: { packages: 'ams' } }, // mistake: `packages` must be an array\n  },\n}\n```\n\n`npx vitepress build docs` fails with\n\n```\nbuild error:\nYou need to install `markdown-it-mathjax3@^4` to use math support.\n```\n\nwhile `npm ls markdown-it-mathjax3` shows 4.3.2. The error that the plugin threw, `TypeError: packages.slice(...).reverse is not a function`, appears nowhere in the output. With a valid option, for example `math: { tex: { macros: { RR: '\\\\mathbb{R}' } } }`, the same site builds.\n\n### Expected behavior\n\nThe original error reaches the user. Two details matter for that:\n\n- Attaching it as `cause` is not enough for the CLI. `logError` in `src/node/cli.ts` prints only `err.message` and `err.stack`, so a `cause` stays invisible. We checked this by patching the installed build to `throw new Error(…, { cause: error })`: apart from the changed message text, the output was the same. Either the original message goes into the new message, or `logError` also prints `err.cause`.\n- The \"you need to install\" wording fits only when the `import()` itself cannot find `markdown-it-mathjax3`. An error thrown after that could be rethrown as it is.\n\n### System Info\n\n```Text\nSystem: Linux x86_64\nBinaries: Node 26.14.0, npm 11.21.3\nBrowsers: Chrome for Testing 158.0.8127.91\nnpmPackages: vitepress 2.0.0-alpha.21 (and 1.6.4), markdown-it-mathjax3 4.3.2\n```\n\n### Additional context\n\nWe met the masking while working out why `markdown-it-mathjax3` 5.x does not work with VitePress (#5015, and the `@^4` advice in the docs). In case it helps with the mathjax item in #5345, this is what we found. We measured it with plugin 5.2.0 on 2.0.0-alpha.21 and on 1.6.4. npm refuses that combination with `ERESOLVE` unless `--force` is given; the steps in #5015 got 5.2.0 from a plain `pnpm add -D markdown-it-mathjax3`.\n\n- **Dev server:** the request for any page that has a formula fails with `Tags with side effect (<script> and <style>) are ignored in client component templates.` The cause is that 5.x emits each formula as `<span id=\"mjx-…\"><style>…</style><mjx-container>…`.\n- **Build:** it exits 0, but the options in `markdown.math` are silently ignored, because the 5.x plugin function no longer takes options. A configured `\\RR` macro renders as a red undefined-macro literal.\n- **`v-pre` and `tabindex=\"0\"` are not applied.** Both are added with `.replace(/^<mjx-container /, …)`, and the output now starts with `<span`. On 2.0.0-alpha.21 the prerendered HTML then contains no formula markup at all (no `<mjx-container>`, no `<svg>`). The formulas appear only after hydration, and the console reports \"Hydration completed but contains mismatches.\"\n\nNone of this needs a change in VitePress. With a build of the plugin that takes options again and inlines its styles, unmodified VitePress 2.0.0-alpha.21 builds and serves the same page correctly: the macro is defined, both formulas carry `v-pre`, the display formula carries `tabindex=\"0\"`, there is no `<style>` element and the dev server reports no error. That plugin build is one commit on a fork, https://github.com/nsiccha/markdown-it-mathjax3/commit/ef70fb36097272c0b2729f3d4a8a4b9a2b085bd2, which in turn needs https://github.com/nsiccha/mathxyjax3/commit/48b5d8413a3b088bbe49aa068899cf5735bf59c2. If the plugin's maintainer releases something like it, the only change here would be a wider optional peer range, for example `^4 || ^5.2.1`.\n\nWe carry that peer range together with a `{ cause: error }` in the `catch` and a unit test in https://github.com/nsiccha/vitepress/commit/9252a4f8f5976036694a45084ca7b7f5e6d9ef43. As described above, the `cause` alone does not yet show up in the CLI output.\n\nWe can open a pull request for the error handling once you say which of the two forms you prefer.\n\n### Validations\n\n- [x] Check if you're on the [latest VitePress version](https://github.com/vuejs/vitepress/releases/latest).\n- [x] Follow our [Code of Conduct](https://vuejs.org/about/coc.html)\n- [x] Read the [docs](https://vitepress.dev).\n- [x] Check that there isn't already an issue that reports the same bug to avoid creating a duplicate.\n\n*Written with Claude Code (Fable 5.2), which also ran the measurements above.*\n",
+        "prepared_at": "2026-12-12T19:43:18Z"
+      },
       "fix": {
         "branch": "dogfood",
         "commits": [
@@ -104,6 +127,14 @@
       "requires": [],
       "validation": [
         {
+          "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
+          "tests": [
+            "VitePress dev server and production preview in Chrome 158.0.8127.91 at 980 and 1400 pixels, light and dark themes"
+          ],
+          "result": "passed",
+          "detail": "Six SVG formulas rendered in each view with markdown-it-mathjax3 5.2.1 and mathxyjax3 0.8.4. The custom macro, literal braces, keyboard focus on three displays, footnote and diagram colours passed in both themes. The browser reported no errors. Node 26.14.0, npm 11.21.3 and pnpm 12.26.0 on Linux. Tested dogfood commit 92c69d93b031ba1846753037f5e35d292dd0d868."
+        },
+        {
           "base": "31a7a19ba1d2e66f95d15bf8626f266209665d44",
           "tests": [
             "VitePress production build and development transform of a math page, checked in Chromium"
@@ -121,47 +152,6 @@
           "detail": "Complete unit suite (vitest run -r __tests__/unit): 537 of 539 tests passed in 34 files, 2 skipped by upstream. Upstream's build and build:check steps passed (tsdown, type checks, web types, publint, attw). Node 26.14.0 with npm 11.21.3, pnpm 12.11.2, Linux. Tested dogfood commit 05cbdb79c430bfe263c1c66881da078b00198719."
         }
       ]
-    },
-    {
-      "id": "vitepress1-mathjax5",
-      "role": "fix",
-      "title": "VitePress 1.6: configurable MathJax 5 rendering (release/mathjax5-compat only, not on dogfood)",
-      "summary": "For consumers that stay on VitePress 1, release/mathjax5-compat (VitePress 1.6.5 on 1.6.4) accepts the repaired plugin 5.2.1, adds v-pre to inline and display math and keeps display math focusable. dogfood follows upstream main, which is VitePress 2: there upstream already adds v-pre and the display tabindex, and mathjax5-plugin carries the peer range and the error cause, so this commit is not merged into dogfood.",
-      "repairs": [],
-      "upstream_refs": [
-        {
-          "url": "https://github.com/vuejs/vitepress/issues/5015",
-          "relation": "related"
-        }
-      ],
-      "draft": null,
-      "carried_by_dogfood": false,
-      "fix": {
-        "branch": "release/mathjax5-compat",
-        "commits": [
-          {
-            "sha": "03000d36c989bae7a12253fc0d914a2dc5521db3",
-            "title": "fix(markdown): support configurable MathJax 5 rendering",
-            "original": []
-          },
-          {
-            "sha": "6505af6bd32d1cac1c5116fd4a71d4d601556bec",
-            "title": "build: include installable VitePress compatibility artifacts",
-            "original": []
-          },
-          {
-            "sha": "b77ec8ba8d90c532d3fe42a87d8db565a29fee70",
-            "title": "build: make the compatibility release directly installable from Git",
-            "original": []
-          }
-        ],
-        "why_together": "The source repair and the two commits that make the 1.6.5 release installable from Git. Consumers pin b77ec8ba; the branch stays as published."
-      },
-      "depends_on": [
-        "nsiccha/markdown-it-mathjax3#configurable-math"
-      ],
-      "requires": [],
-      "validation": []
     },
     {
       "id": "git-install",
@@ -187,13 +177,38 @@
             "original": [
               "05cbdb79c430bfe263c1c66881da078b00198719"
             ]
+          },
+          {
+            "sha": "92c69d93b031ba1846753037f5e35d292dd0d868",
+            "title": "Rebuild the Git install files for upstream main 9ef5c7c7",
+            "original": [
+              "92c69d93b031ba1846753037f5e35d292dd0d868"
+            ]
           }
         ],
-        "why_together": "The first commit is the published release/v2-docsearch5-math tip that consumers pin; the second rebuilds dist/ after the merge of upstream main 31a7a19b. As a control, rebuilding the published release 53a9ed7a with the same steps reproduced its committed dist/ byte for byte; on the merge, the rebuild changed only the five built files that upstream's source changes reach."
+        "why_together": "The first commit makes the VitePress 2 release installable from Git. The subsequent rebuilds track upstream main at 31a7a19b and 9ef5c7c7. For a fresh port, remove the development scripts and build dist/ once from the combined source."
       },
       "depends_on": [],
       "requires": [],
       "validation": [
+        {
+          "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
+          "tests": [
+            "npm install from the exact Git commit in a local clone",
+            "Development server, static site generation and production preview"
+          ],
+          "result": "passed",
+          "detail": "npm resolved the rebuilt VitePress 2 package at its exact commit along with markdown-it-mathjax3 131f7d80 and mathxyjax3 859b7b21. The sample site built and ran with the committed files. Node 26.14.0, npm 11.21.3 and pnpm 12.26.0 on Linux. Tested dogfood commit 92c69d93b031ba1846753037f5e35d292dd0d868."
+        },
+        {
+          "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
+          "tests": [
+            "DocumenterVitepress.jl test/runtests.jl with the candidate Git dependency"
+          ],
+          "result": "passed",
+          "detail": "DocumenterVitepress.jl 43715185 passed 218 checks in 18 test sets with NodeJS.jl 0d6d1069. Only the VitePress commit in the temporary template changed. The package still pins 53a9ed7a. Tested dogfood commit 92c69d93b031ba1846753037f5e35d292dd0d868.",
+          "julia": "1.10.12"
+        },
         {
           "base": "31a7a19ba1d2e66f95d15bf8626f266209665d44",
           "tests": [
