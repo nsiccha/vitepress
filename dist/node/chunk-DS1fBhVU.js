@@ -19909,8 +19909,10 @@ async function createMarkdownRenderer(srcDir, options = {}, base = "/", logger =
 			state.tokens[idx + 1].children?.push(...linkTokens);
 		},
 		...normalizePluginOptions(options.anchor)
-	}), options.math) try {
-		let mathPlugin = await import("markdown-it-mathjax3");
+	}), options.math) {
+		let mathPlugin = await import("markdown-it-mathjax3").catch((error) => {
+			throw Error(`Failed to load \`markdown-it-mathjax3\` for math support. Is it installed? ${String(error)}`, { cause: error });
+		});
 		(mathPlugin.default ?? mathPlugin)(md, { ...normalizePluginOptions(options.math) });
 		let origMathInline = md.renderer.rules.math_inline;
 		md.renderer.rules.math_inline = function(...args) {
@@ -19920,8 +19922,6 @@ async function createMarkdownRenderer(srcDir, options = {}, base = "/", logger =
 		md.renderer.rules.math_block = function(...args) {
 			return origMathBlock.apply(this, args).replace(/^<mjx-container /, "<mjx-container v-pre tabindex=\"0\" ");
 		};
-	} catch (error) {
-		throw Error("You need to install `markdown-it-mathjax3` to use math support.", { cause: error });
 	}
 	options.component !== !1 && componentPlugin(md, normalizePluginOptions(options.component)), (options.frontmatter ??= {}).grayMatterOptions ??= {}, frontmatterPlugin(md, options.frontmatter), options.headers && headersPlugin(md, {
 		level: [
