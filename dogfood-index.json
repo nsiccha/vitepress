@@ -3,14 +3,14 @@
   "line": {
     "repo": "nsiccha/vitepress",
     "ref": "dogfood",
-    "sha": "92c69d93b031ba1846753037f5e35d292dd0d868"
+    "sha": "23133ff0fd9751c916d4e2b88174b844dc11d618"
   },
   "upstream": {
     "repo": "vuejs/vitepress",
     "ref": "main",
     "sha": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f"
   },
-  "prepared_at": "2026-12-12T19:44:11Z",
+  "prepared_at": "2026-12-20T12:49:58Z",
   "problems": [
     {
       "id": "docsearch5",
@@ -56,6 +56,16 @@
             "vitest run -r __tests__/unit"
           ],
           "result": "passed",
+          "detail": "All 34 files passed with 538 tests and two skips. The build, type and package checks passed. No live Algolia queries were made. Node 26.14.0, npm 11.21.3 and pnpm 12.26.0 on Linux. Tested dogfood commit 23133ff0fd9751c916d4e2b88174b844dc11d618."
+        },
+        {
+          "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
+          "tests": [
+            "Frozen lockfile install and tsdown build",
+            "TypeScript, vue-tsc, web types, publint and attw (ESM profile)",
+            "vitest run -r __tests__/unit"
+          ],
+          "result": "passed",
           "detail": "The regenerated lockfile installed unchanged. All 34 test files passed with 537 checks and two skips. The build and package checks passed. No live Algolia queries were made. Node 26.14.0, npm 11.21.3 and pnpm 12.26.0 on Linux. Tested dogfood commit 92c69d93b031ba1846753037f5e35d292dd0d868."
         },
         {
@@ -91,7 +101,7 @@
       "id": "mathjax5-plugin",
       "role": "fix",
       "title": "Use the repaired markdown-it-mathjax3 5 for markdown.math",
-      "summary": "VitePress's markdown.math accepts only markdown-it-mathjax3 ^4. Its 5.x line ignores the options VitePress passes (custom TeX macros render as red literals) and puts a style element in each formula, which Vue's development compiler rejects. With the repaired plugin 5.2.1, this commit widens the optional peer range to ^4 || ^5.2.1 and keeps the plugin's import error as the cause when loading fails. VitePress 2 already marks both math forms v-pre and makes display math focusable.",
+      "summary": "VitePress can tell users to install markdown-it-mathjax3 even when an installed plugin rejected a TeX option. The command line now shows the original setup error and includes the loader diagnostic if import fails. The optional peer range also accepts the repaired plugin 5.2.1, which honours math options and avoids style elements that break the development build.",
       "repairs": [],
       "upstream_refs": [
         {
@@ -117,15 +127,42 @@
             "original": [
               "9252a4f8f5976036694a45084ca7b7f5e6d9ef43"
             ]
+          },
+          {
+            "sha": "066f03db28dc30d3996a9b33253253e8962f028b",
+            "title": "Show Markdown math setup errors instead of suggesting a reinstall",
+            "original": [
+              "066f03db28dc30d3996a9b33253253e8962f028b"
+            ]
           }
         ],
-        "why_together": "One commit: the peer range, the error cause and async Markdown regression tests for macro configuration, display focus and literal braces."
+        "why_together": "The first commit accepts plugin ^4 or ^5.2.1, tests macros and display rendering, and saves the error as a cause. The command line prints only the message and stack. The second commit confines the installation hint to import failures and lets setup errors reach the command line unchanged. For the diagnostic alone, apply the error-handling change to the math plugin block. The rendering changes do not depend on it."
       },
       "depends_on": [
         "nsiccha/markdown-it-mathjax3#configurable-math"
       ],
       "requires": [],
       "validation": [
+        {
+          "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
+          "tests": [
+            "Frozen lockfile install and tsdown build",
+            "TypeScript, vue-tsc, web types, publint and attw (ESM profile)",
+            "vitest run -r __tests__/unit"
+          ],
+          "result": "passed",
+          "detail": "All 34 files passed with 538 tests and two skips. The build, type and package checks passed. No live Algolia queries were made. Node 26.14.0, npm 11.21.3 and pnpm 12.26.0 on Linux. Tested dogfood commit 23133ff0fd9751c916d4e2b88174b844dc11d618."
+        },
+        {
+          "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
+          "tests": [
+            "CLI build with an invalid TeX packages option and plugin 4.3.2",
+            "CLI build with the optional plugin absent",
+            "Git installation with markdown-it-mathjax3 5.2.1 and development and production rendering in Chromium"
+          ],
+          "result": "passed",
+          "detail": "The invalid option failed with the original TypeError instead of a request to reinstall the plugin. Only the missing plugin produced the installation hint and ERR_MODULE_NOT_FOUND. The sample rendered six formulas with three focusable displays in both themes at 980 and 1400 px, including inherited and explicit diagram colours. No browser errors. Tested dogfood commit 23133ff0fd9751c916d4e2b88174b844dc11d618."
+        },
         {
           "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
           "tests": [
@@ -184,13 +221,51 @@
             "original": [
               "92c69d93b031ba1846753037f5e35d292dd0d868"
             ]
+          },
+          {
+            "sha": "23133ff0fd9751c916d4e2b88174b844dc11d618",
+            "title": "Rebuild the VitePress Git distribution with the math error fix",
+            "original": [
+              "23133ff0fd9751c916d4e2b88174b844dc11d618"
+            ]
           }
         ],
-        "why_together": "The first commit makes the VitePress 2 release installable from Git. The subsequent rebuilds track upstream main at 31a7a19b and 9ef5c7c7. For a fresh port, remove the development scripts and build dist/ once from the combined source."
+        "why_together": "The first commit makes the VitePress 2 release installable from Git. The rebuilds track upstream main at 31a7a19b and 9ef5c7c7 and then the math diagnostics fix. For a fresh port, remove the development scripts and build dist/ once from the combined source."
       },
       "depends_on": [],
       "requires": [],
       "validation": [
+        {
+          "tests": [
+            "DocumenterVitepress.jl test/runtests.jl including the mixed REPL smoke site"
+          ],
+          "detail": "DocumenterVitepress.jl c1cee246 passed 220 checks in 18 test sets with NodeJS.jl 0d6d1069 and a temporary Git pin for VitePress 23133ff0fd9751c916d4e2b88174b844dc11d618. The template rendered a styled Julia prompt and ANSI output without an earlier Julia fence. Tested dogfood commit 23133ff0fd9751c916d4e2b88174b844dc11d618.",
+          "julia": "1.10.12",
+          "result": "passed",
+          "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f"
+        },
+        {
+          "tests": [
+            "npm install --engine-strict --strict-peer-deps",
+            "npm ls --depth=0",
+            "docs/make.jl through makedocs, excluding deployment",
+            "Check the generated index, API page, REPL and Markdown examples"
+          ],
+          "detail": "The documentation for c1cee246 built 15 HTML files with NodeJS.jl 2.0.2 and a temporary Git pin for VitePress 23133ff0fd9751c916d4e2b88174b844dc11d618. Verified the REPL example, 36 math containers and one footnote list. No deployment. Warnings included a failed image download, a missing sample video and unexpanded example and doctest blocks. Tested dogfood commit 23133ff0fd9751c916d4e2b88174b844dc11d618.",
+          "julia": "1.10.12",
+          "result": "passed",
+          "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f"
+        },
+        {
+          "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
+          "tests": [
+            "Frozen lockfile install and tsdown build",
+            "TypeScript, vue-tsc, web types, publint and attw (ESM profile)",
+            "vitest run -r __tests__/unit"
+          ],
+          "result": "passed",
+          "detail": "All 34 files passed with 538 tests and two skips. The build, type and package checks passed. No live Algolia queries were made. Node 26.14.0, npm 11.21.3 and pnpm 12.26.0 on Linux. Tested dogfood commit 23133ff0fd9751c916d4e2b88174b844dc11d618."
+        },
         {
           "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
           "tests": [
