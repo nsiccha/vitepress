@@ -5,7 +5,22 @@ import {
 import { compileTemplate } from 'vue/compiler-sfc'
 
 describe('math rendering', () => {
-  afterEach(disposeMdItInstance)
+  afterEach(() => {
+    disposeMdItInstance()
+    vi.doUnmock('markdown-it-mathjax3')
+  })
+
+  test('preserves math plugin setup errors', async () => {
+    const error = new TypeError('invalid TeX options')
+    vi.doMock('markdown-it-mathjax3', () => ({
+      default() {
+        throw error
+      }
+    }))
+    await expect(
+      createMarkdownRenderer(process.cwd(), { math: true })
+    ).rejects.toBe(error)
+  })
 
   test('preserves options, SVG attributes and display keyboard access', async () => {
     const md = await createMarkdownRenderer(process.cwd(), {

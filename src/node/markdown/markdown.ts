@@ -523,28 +523,26 @@ export async function createMarkdownRenderer(
     })
   }
   if (options.math) {
-    try {
-      const mathPlugin = await import('markdown-it-mathjax3')
-      ;(mathPlugin.default ?? mathPlugin)(md, {
-        ...normalizePluginOptions(options.math)
-      })
-      const origMathInline = md.renderer.rules.math_inline!
-      md.renderer.rules.math_inline = function (...args) {
-        return origMathInline
-          .apply(this, args)
-          .replace(/^<mjx-container /, '<mjx-container v-pre ')
-      }
-      const origMathBlock = md.renderer.rules.math_block!
-      md.renderer.rules.math_block = function (...args) {
-        return origMathBlock
-          .apply(this, args)
-          .replace(/^<mjx-container /, '<mjx-container v-pre tabindex="0" ')
-      }
-    } catch (error) {
+    const mathPlugin = await import('markdown-it-mathjax3').catch((error) => {
       throw new Error(
-        'You need to install `markdown-it-mathjax3` to use math support.',
+        `Failed to load \`markdown-it-mathjax3\` for math support. Is it installed? ${String(error)}`,
         { cause: error }
       )
+    })
+    ;(mathPlugin.default ?? mathPlugin)(md, {
+      ...normalizePluginOptions(options.math)
+    })
+    const origMathInline = md.renderer.rules.math_inline!
+    md.renderer.rules.math_inline = function (...args) {
+      return origMathInline
+        .apply(this, args)
+        .replace(/^<mjx-container /, '<mjx-container v-pre ')
+    }
+    const origMathBlock = md.renderer.rules.math_block!
+    md.renderer.rules.math_block = function (...args) {
+      return origMathBlock
+        .apply(this, args)
+        .replace(/^<mjx-container /, '<mjx-container v-pre tabindex="0" ')
     }
   }
 
