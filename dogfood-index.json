@@ -3,14 +3,14 @@
   "line": {
     "repo": "nsiccha/vitepress",
     "ref": "dogfood",
-    "sha": "23133ff0fd9751c916d4e2b88174b844dc11d618"
+    "sha": "43ad5d1ac174c54d3f030664c297899ee2e62508"
   },
   "upstream": {
     "repo": "vuejs/vitepress",
     "ref": "main",
     "sha": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f"
   },
-  "prepared_at": "2026-12-20T12:49:58Z",
+  "prepared_at": "2026-12-21T05:31:36Z",
   "problems": [
     {
       "id": "docsearch5",
@@ -191,6 +191,55 @@
       ]
     },
     {
+      "id": "outline-link-text",
+      "role": "fix",
+      "title": "Close “On this page” when a reader taps a heading",
+      "summary": "In the default theme, tapping a title in the page outline can jump to the right section while leaving the menu over it and the page unable to scroll. The title sits inside the link. The dropdown now recognises a click anywhere in that link and releases the scroll lock when it closes.",
+      "repairs": [],
+      "upstream_refs": [
+        {
+          "url": "https://github.com/vuejs/vitepress/issues/5533",
+          "relation": "reports"
+        },
+        {
+          "url": "https://github.com/vuejs/vitepress/pull/5536",
+          "relation": "fixes"
+        },
+        {
+          "url": "https://github.com/vuejs/vitepress/pull/5545",
+          "relation": "related"
+        }
+      ],
+      "draft": null,
+      "fix": {
+        "branch": "dogfood",
+        "commits": [
+          {
+            "sha": "36705bd7a68784c7bd9bfb4f5f5bb28a9756a5fe",
+            "title": "fix(theme): close the local nav outline dropdown when the link text is clicked",
+            "original": [
+              "36705bd7a68784c7bd9bfb4f5f5bb28a9756a5fe"
+            ]
+          }
+        ],
+        "why_together": "The single commit takes the fix and browser regression test from upstream pull request #5536 at e7973f68. The test clicks the text inside a nested outline link and checks both the menu state and the destination."
+      },
+      "depends_on": [],
+      "requires": [],
+      "validation": [
+        {
+          "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
+          "tests": [
+            "Multiple-level outline browser tests on the development server and the built site",
+            "Touch navigation in both directions on a site built from the Git package",
+            "VitePress unit suite"
+          ],
+          "result": "passed",
+          "detail": "The new test failed on 23133ff0 because the menu stayed open. Both outline tests passed in each mode after the fix. In Chrome 158 at 980 × 1200, tapping link text closed the menu and a swipe scrolled the page in both light and dark mode. The wide outline also worked at 1400 × 1200. The unit suite passed 538 tests with two skips. Tested dogfood commit 43ad5d1ac174c54d3f030664c297899ee2e62508."
+        }
+      ]
+    },
+    {
       "id": "git-install",
       "role": "shared",
       "title": "Install from Git without a build",
@@ -228,13 +277,29 @@
             "original": [
               "23133ff0fd9751c916d4e2b88174b844dc11d618"
             ]
+          },
+          {
+            "sha": "43ad5d1ac174c54d3f030664c297899ee2e62508",
+            "title": "build: ship the outline dropdown fix for Git installs",
+            "original": [
+              "43ad5d1ac174c54d3f030664c297899ee2e62508"
+            ]
           }
         ],
-        "why_together": "The first commit makes the VitePress 2 release installable from Git. The rebuilds track upstream main at 31a7a19b and 9ef5c7c7 and then the math diagnostics fix. For a fresh port, remove the development scripts and build dist/ once from the combined source."
+        "why_together": "The first commit makes the VitePress 2 release installable from Git. The rebuilds track upstream main at 31a7a19b and 9ef5c7c7 and then the math diagnostics and outline dropdown fixes. For a fresh port, remove the development scripts and build dist/ once from the combined source."
       },
       "depends_on": [],
       "requires": [],
       "validation": [
+        {
+          "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
+          "tests": [
+            "Frozen lockfile install, tsdown build, TypeScript and Vue type checks, web types, publint and attw in the ES module profile",
+            "Install from Git with npm and build a default-theme site"
+          ],
+          "result": "passed",
+          "detail": "Only the built dropdown component changed. The copy installed by npm matched the rebuilt file byte for byte. Node 26.14.0, npm 11.21.3 and pnpm 12.26.0 on Linux. Tested dogfood commit 43ad5d1ac174c54d3f030664c297899ee2e62508."
+        },
         {
           "tests": [
             "DocumenterVitepress.jl test/runtests.jl including the mixed REPL smoke site"
