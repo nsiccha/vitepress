@@ -48,7 +48,8 @@ function toggle() {
 	vh.value = window.innerHeight + Math.min(window.scrollY - props.navHeight, 0);
 }
 function onItemClick(e) {
-	if (e.target.classList.contains("outline-link")) {
+	// the link text is wrapped in <bdi>, so the target can be a descendant
+	if (e.target.closest(".outline-link")) {
 		// disable animation on hash navigation when page jumps
 		if (items.value) {
 			items.value.style.transition = "none";
