@@ -3,14 +3,14 @@
   "line": {
     "repo": "nsiccha/vitepress",
     "ref": "dogfood",
-    "sha": "43ad5d1ac174c54d3f030664c297899ee2e62508"
+    "sha": "91e7bebadf1106251b6e83c6eac2cebeb2358387"
   },
   "upstream": {
     "repo": "vuejs/vitepress",
     "ref": "main",
-    "sha": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f"
+    "sha": "82705dd4c47e349ca05fab497283b5fa618f43b7"
   },
-  "prepared_at": "2026-12-21T05:31:36Z",
+  "prepared_at": "2026-12-26T12:00:58Z",
   "problems": [
     {
       "id": "docsearch5",
@@ -48,6 +48,14 @@
       "depends_on": [],
       "requires": [],
       "validation": [
+        {
+          "base": "82705dd4c47e349ca05fab497283b5fa618f43b7",
+          "tests": [
+            "Frozen lockfile install, build, type checks and unit suite"
+          ],
+          "result": "passed",
+          "detail": "540 unit tests passed with 2 skipped. No live Algolia queries were issued. Tested dogfood commit 91e7bebadf1106251b6e83c6eac2cebeb2358387."
+        },
         {
           "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
           "tests": [
@@ -143,6 +151,15 @@
       ],
       "requires": [],
       "validation": [
+        {
+          "base": "82705dd4c47e349ca05fab497283b5fa618f43b7",
+          "tests": [
+            "CLI configuration and missing-plugin diagnostics",
+            "Math and XyJaX in development and production at 980 and 1400 pixels in both themes"
+          ],
+          "result": "passed",
+          "detail": "The CLI preserved the setup error and identified a missing import separately. Each page had six math containers, three focusable displays, correct diagram colours, a working footnote and no browser errors. Tested dogfood commit 91e7bebadf1106251b6e83c6eac2cebeb2358387."
+        },
         {
           "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
           "tests": [
@@ -284,13 +301,30 @@
             "original": [
               "43ad5d1ac174c54d3f030664c297899ee2e62508"
             ]
+          },
+          {
+            "sha": "91e7bebadf1106251b6e83c6eac2cebeb2358387",
+            "title": "Rebuild the VitePress Git package for bracketed snippet paths",
+            "original": [
+              "91e7bebadf1106251b6e83c6eac2cebeb2358387"
+            ]
           }
         ],
-        "why_together": "The first commit makes the VitePress 2 release installable from Git. The rebuilds track upstream main at 31a7a19b and 9ef5c7c7 and then the math diagnostics and outline dropdown fixes. For a fresh port, remove the development scripts and build dist/ once from the combined source."
+        "why_together": "The first commit makes VitePress 2 installable from Git. Later builds include upstream changes, math diagnostics, the outline dropdown fix and now support for titled snippets with brackets in the path. When porting, remove development scripts and build dist/ once from the combined source."
       },
       "depends_on": [],
       "requires": [],
       "validation": [
+        {
+          "base": "82705dd4c47e349ca05fab497283b5fa618f43b7",
+          "tests": [
+            "pnpm 12.26.0 frozen install, tsdown build, TypeScript and Vue type checks, web types, publint and attw in the ES module profile",
+            "Install from Git with npm and compare dist files byte for byte",
+            "Render a titled code snippet from pages/[id].ts in development and production"
+          ],
+          "result": "passed",
+          "detail": "540 unit tests passed with 2 skipped. Chrome 158.0.8127.91 displayed the expected code and title at 980 and 1400 pixels in both builds. Installed files matched the rebuilt package. Tested dogfood commit 91e7bebadf1106251b6e83c6eac2cebeb2358387."
+        },
         {
           "base": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
           "tests": [
