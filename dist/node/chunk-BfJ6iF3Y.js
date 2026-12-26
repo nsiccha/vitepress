@@ -19718,7 +19718,7 @@ function getContent(token) {
 	return token.info === "entity" ? token.markup : token.info === "escape" && token.content === "&" ? "&amp;" : token.content;
 }
 // src/node/markdown/plugins/snippet.ts
-const snippetMarker = "<<<", titleRE = /\s*\[(.+)\]$/, regionRE = /#([\w.-]+)$/, separatorRE = /[\\/]/, extensionRE = /\.([a-zA-Z0-9]+)$/, linesRE = /^\d+(?:[,-]\d+)*$/;
+const snippetMarker = "<<<", regionRE = /#([\w.-]+)$/, separatorRE = /[\\/]/, extensionRE = /\.([a-zA-Z0-9]+)$/, linesRE = /^\d+(?:[,-]\d+)*$/;
 function snippetPlugin(md, srcDir, options = {}, logger = console) {
 	md.block.ruler.before("fence", "snippet", createSnippetParser(srcDir));
 	let renderFence = md.renderer.rules.fence;
@@ -19751,8 +19751,8 @@ function createSnippetParser(srcDir) {
 * `twoslash`). The title defaults to the file name.
 */
 function parseSnippetPath(rawPath) {
-	let rest = rawPath.trim(), title = "", titleMatch = titleRE.exec(rest);
-	titleMatch && (title = titleMatch[1], rest = rest.slice(0, titleMatch.index).trimEnd());
+	let rest = rawPath.trim(), title = "", titleStart = findTitleStart(rest);
+	titleStart !== -1 && (title = rest.slice(titleStart + 1, -1), rest = rest.slice(0, titleStart).trimEnd());
 	let lines = "", lang = "", attrs = "", braceStart = rest.lastIndexOf("{");
 	rest.endsWith("}") && braceStart > 0 && ({lines, lang, attrs} = parseSnippetMeta(rest.slice(braceStart + 1, -1).trim()), rest = rest.slice(0, braceStart).trimEnd());
 	let region = "", regionMatch = regionRE.exec(rest);
@@ -19767,6 +19767,12 @@ function parseSnippetPath(rawPath) {
 		attrs,
 		title: title || filename
 	};
+}
+function findTitleStart(path) {
+	if (!path.endsWith("]")) return -1;
+	let depth = 1;
+	for (let i = path.length - 2; i >= 0; i--) if (path[i] === "]" && depth++, path[i] === "[" && --depth === 0) return i === path.length - 2 ? -1 : i;
+	return -1;
 }
 function parseSnippetMeta(meta) {
 	let lines = "", lang = "", attrs = "";
